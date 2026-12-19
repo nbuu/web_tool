@@ -1,409 +1,117 @@
-# Web Tool - Online Navigation
+# Web Navigator — Curated websites & online tools for the world
 
 [中文文档](./README.md)
 
-A web navigation tool based on HTML + CSS + JavaScript, with a clean and beautiful interface, supporting URL submission and suitable for personal or team use.
+A static, bilingual web directory: 10 curated categories, 259 hand-picked sites and 1,000+ local-first online tools (`html-tools/`). No framework, no ads, no tracking, no login.
+
+Live: https://web.gitapp.cn/ (Chinese: https://web.gitapp.cn/zh/)
 
 ## Features
 
-- Pure static HTML pages, no backend required
-- Responsive design, mobile-friendly
-- Day/Night mode toggle
-- Clear categorization with quick search
-- URL submission feature for easy management
-- Simple deployment, supports multiple deployment methods
+- **Zero-dependency frontend**: plain HTML, CSS and vanilla JS — no jQuery, Bootstrap or FontAwesome
+- **Bilingual static pages**: English at the root, Chinese under `/zh/`, with `hreflang` and automatic language redirect
+- **SEO ready**: pre-rendered home, category and site pages with JSON-LD, `sitemap.xml` and `llms.txt`
+- **Instant filtering**: multi-keyword filter (`/` to focus, `Enter` opens the first match, synced to `?q=`)
+- **Multi-engine search**: Google, Bing, DuckDuckGo, GitHub and more; Chinese version adds Baidu, Zhihu, Bilibili…
+- **Quick access**: pinned sites and recently visited, stored in `localStorage` only
+- **Bookmark import**: import a browser HTML bookmarks export, kept on-device
+- **Custom layout**: reorder or hide categories, saved locally
+- **Command palette**: `Ctrl / Cmd + K` to jump to a site, search the web or run actions
+- **PWA / offline**: `manifest.webmanifest` + Service Worker app-shell cache
+- **Light & dark themes**: follows system or manual toggle, no flash
 
-## Live Demo
+## Local preview
 
-- GitHub Pages: https://geeeeeeeek.github.io/web_tool/
-- Vercel: https://web-tool-omega.vercel.app/
-- Cloudflare Pages: https://web-a55.pages.dev/
-
-## Quick Start
-
-### Local Preview
-
-1. Clone the repository
 ```bash
 git clone https://github.com/geeeeeeeek/web_tool.git
 cd web_tool
-```
-
-2. Run with any HTTP server
-```bash
-# Using Python 3
 python -m http.server 8000
-
-# Using Node.js (requires http-server)
-npx http-server -p 8000
-
-# Or simply open index.html in browser
+# or npx http-server -p 8000
 ```
 
-3. Visit `http://localhost:8000` in your browser
+Open `http://localhost:8000/` (Chinese: `http://localhost:8000/zh/`).
 
-## Deployment Guide
+## Development & build
 
-### Method 1: Nginx Deployment
-
-#### 1. Prerequisites
-
-Ensure Nginx is installed on your server:
+Data is separated from pages; two steps generate everything:
 
 ```bash
-# Ubuntu/Debian
-sudo apt update
-sudo apt install nginx
+# 1. Compile scripts/data/*.mjs into assets/js/sites-data.js (plus monogram icons)
+node scripts/assemble-data.mjs
 
-# CentOS/RHEL
-sudo yum install nginx
+# 2. Generate all static pages and SEO files (home, zh/, category & site pages, sitemap, llms.txt, sw.js…)
+node scripts/build.mjs
 ```
 
-#### 2. Upload Files
+### Editing site data
 
-Upload project files to the server:
+Sources live in `scripts/data/`, split by task domain:
 
-```bash
-# Create website directory
-sudo mkdir -p /var/www/web_tool
+- `01-ai-dev-design.mjs`: AI tools, developer tools, design & creative
+- `02-assets-productivity-learning.mjs`: assets & inspiration, productivity, learning & reference
+- `03-bio-media-community-utilities.mjs`: bioinformatics, media, communities, utilities
 
-# Upload files (run locally)
-scp -r ./* user@your-server:/var/www/web_tool/
+Site entry fields:
 
-# Or use git clone on server
-cd /var/www
-sudo git clone https://github.com/geeeeeeeek/web_tool.git
-```
-
-#### 3. Configure Nginx
-
-Create Nginx configuration file:
-
-```bash
-sudo vim /etc/nginx/sites-available/web_tool
-```
-
-Add the following configuration:
-
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;  # Change to your domain or server IP
-
-    root /var/www/web_tool;
-    index index.html;
-
-    # Enable gzip compression
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    # Static resource caching
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2|ttf|eot)$ {
-        expires 30d;
-        add_header Cache-Control "public, immutable";
-    }
-
-    # 404 page
-    error_page 404 /404.html;
-    location = /404.html {
-        internal;
-    }
-}
-```
-
-#### 4. Enable Site and Restart Nginx
-
-```bash
-# Create symbolic link to enable site
-sudo ln -s /etc/nginx/sites-available/web_tool /etc/nginx/sites-enabled/
-
-# Test configuration
-sudo nginx -t
-
-# Restart Nginx
-sudo systemctl restart nginx
-
-# Enable on boot
-sudo systemctl enable nginx
-```
-
-#### 5. Configure HTTPS (Optional but Recommended)
-
-Use Let's Encrypt free certificate:
-
-```bash
-# Install certbot
-sudo apt install certbot python3-certbot-nginx
-
-# Obtain certificate and auto-configure Nginx
-sudo certbot --nginx -d your-domain.com
-
-# Setup auto-renewal
-sudo certbot renew --dry-run
-```
-
-### Method 2: Vercel Deployment (Recommended)
-
-Vercel provides free static website hosting with simple and fast deployment.
-
-#### Option 1: Via Vercel Dashboard (Easiest)
-
-1. Visit [Vercel](https://vercel.com) and sign up/login
-
-2. Click "Add New Project"
-
-3. Import your GitHub repository
-   - Select "Import Git Repository"
-   - Authorize GitHub and select `web_tool` repository
-
-4. Configure project
-   - Framework Preset: Select "Other"
-   - Root Directory: `./` (keep default)
-   - Build Command: Leave empty
-   - Output Directory: `./` (keep default)
-
-5. Click "Deploy" and wait for completion
-
-6. After successful deployment, you'll get a domain like: `your-project.vercel.app`
-
-#### Option 2: Via Vercel CLI
-
-1. Install Vercel CLI
-
-```bash
-npm install -g vercel
-```
-
-2. Login to Vercel
-
-```bash
-vercel login
-```
-
-3. Deploy from project directory
-
-```bash
-cd web_tool
-vercel
-```
-
-4. Follow the prompts
-   - Set up and deploy? Y
-   - Which scope? Select your account
-   - Link to existing project? N
-   - Project name? web_tool (or custom name)
-   - In which directory is your code located? ./
-
-5. Production deployment
-
-```bash
-vercel --prod
-```
-
-#### Custom Domain (Optional)
-
-1. Open your project in Vercel Dashboard
-
-2. Go to "Settings" -> "Domains"
-
-3. Add your custom domain
-
-4. Follow instructions to add DNS records at your domain registrar
-
-#### Vercel Configuration File (Optional)
-
-Create `vercel.json` in project root for advanced configuration:
-
-```json
+```js
 {
-  "version": 2,
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
-  ]
+  slug: 'chat-openai',            // optional; derived from the domain by default
+  name: 'ChatGPT',                // English display name
+  key: 'site_xxx',                // optional: Chinese name from assets/js/i18n.js
+  desc: 'English description.',
+  descZh: '中文描述。',
+  url: 'https://chat.openai.com/',
+  icon: 'assets/images/logos/chatgpt.png', // monogram is generated if missing
+  alt: 'ChatGPT',
+  tags: ['ai', 'chatbot'],        // used for filtering and related sites
+  pricing: 'freemium',            // free | freemium | paid
+  updated: '2026-12'
 }
 ```
 
-### Method 3: Other Deployment Platforms
+Each category defines `slug` (URL/anchor), `key` (i18n key), `icon` (built-in line icon name) and `sites`. When adding a category, add both `cat_<name>` (name) and `catdesc_<name>` (intro) to `assets/js/i18n.js` in English and Chinese.
 
-#### GitHub Pages
+`scripts/_old_sites.json` keeps the legacy site list so data files can reference entries as `'Old name'` or `['Old name', { overrides }]`; do not delete it.
 
-1. Enable Pages in GitHub repository settings
-2. Select branch and directory (usually `main` branch and `/` root)
-3. Save and auto-deploy
+### Pages & scripts
 
-#### Cloudflare Pages
+| Path | Purpose |
+| --- | --- |
+| `index.html` / `zh/index.html` | English / Chinese home (generated) |
+| `category/<slug>/`, `site/<slug>/` | English category & site detail pages (generated) |
+| `zh/category/<slug>/`, `zh/site/<slug>/` | Chinese category & site detail pages (generated) |
+| `assets/css/app.css` | Home design system (tokens, light/dark themes) |
+| `assets/css/pages.css` | Static category / detail page styles |
+| `assets/js/app.js` | All home interactions (vanilla JS) |
+| `assets/js/pages.js` | Static page helper (theme, language memory) |
+| `assets/js/i18n.js` | Single source of EN/ZH copy (injected at build time) |
+| `scripts/build.mjs` | Static site generator |
+| `scripts/lib/html.mjs`, `scripts/lib/pages.mjs` | Templates and icons |
+| `html-tools/` | WebUtils local-first tools sub-site (maintained separately) |
+| `404.html` | 404 page |
+| `resources.html` | Legacy cloud-drive page (`noindex`, unlinked, not in sitemap) |
 
-1. Login to Cloudflare Dashboard
-2. Go to Pages and create new project
-3. Connect GitHub repository
-4. Configure build settings (leave empty)
-5. Click deploy
+## Deployment
 
-#### Netlify
+Everything is static — deploy the repository root with an empty build command on any host:
 
-1. Login to Netlify
-2. Click "Add new site" -> "Import an existing project"
-3. Select Git repository
-4. Leave build command and publish directory empty
-5. Click "Deploy site"
+- **Cloudflare Workers / Pages**: `wrangler.jsonc` is configured; `.assetsignore` excludes `.git`, `scripts`, `node_modules`, READMEs, etc.
+- **GitHub Pages**: enable Pages on the root directory
+- **Vercel / Netlify / Nginx**: publish the repository root; for Nginx use `try_files $uri $uri/ /index.html;` and `error_page 404 /404.html;`
 
-## Customization
+`ORIGIN` in `scripts/build.mjs` is the production domain (`https://web.gitapp.cn`). Change it and rebuild to update canonical URLs, hreflang, the sitemap and `llms.txt`.
 
-### Modify Navigation Links
+## Contributing
 
-Edit `index.html` file and find the URL link section:
+- Submit a site or report a broken link via the GitHub Issue links in the footer
+- Issues and Pull Requests are welcome
 
-```html
-<div class="url-card io-px-3 io-py-2 mb-2">
-    <a href="https://your-website.com" target="_blank" rel="nofollow" class="text-xs">
-        <strong>Website Name</strong>
-        <span class="url-desc">Website Description</span>
-    </a>
-</div>
-```
+## Tech stack
 
-### Modify About Page
-
-Edit `about/index.html` file to update personal information and contact details.
-
-### Modify Submission Page
-
-Edit `commit.html` file to configure form fields and submission logic:
-
-```javascript
-// Around line 371, replace with actual API endpoint
-$.ajax({
-    url: '/api/submit',
-    method: 'POST',
-    data: formData,
-    success: function(response) {
-        // Handle success response
-    }
-});
-```
-
-### Custom Styles
-
-Main style files are in `assets/css/` directory:
-
-- `custom-style.css` - Custom styles
-- `style-3.03029.1.css` - Theme styles
-
-### Add New Categories
-
-Add new category blocks in `index.html`:
-
-```html
-<div class="io-title text-sm" id="your-category-id">
-    <i class="far fa-star fa-lg fa-fw mr-1"></i>
-    Category Name
-</div>
-<div class="row io-mx-n2">
-    <!-- Add URL cards here -->
-</div>
-```
-
-## Project Structure
-
-```
-web_tool/
-├── index.html              # Homepage
-├── commit.html             # URL submission page
-├── 404.html               # 404 error page
-├── about/
-│   └── index.html         # About page
-├── assets/
-│   ├── css/               # Stylesheets
-│   ├── js/                # JavaScript files
-│   ├── images/            # Image resources
-│   └── fontawesome-5.15.4/ # Icon library
-├── README.md              # Documentation (Chinese)
-├── Readme-en.md           # Documentation (English)
-└── vercel.json            # Vercel config (optional)
-```
-
-## FAQ
-
-### 1. Images or Styles Not Loading
-
-Check if resource paths are correct and ensure relative paths are accurate.
-
-### 2. How to Implement Backend for Submission
-
-Currently, submission data is saved in browser localStorage. For persistent storage:
-- Use Vercel Serverless Functions
-- Configure backend API (Node.js, Python, PHP, etc.)
-- Use third-party form services (Formspree, Typeform, etc.)
-
-### 3. How to Add Analytics
-
-Integrate analytics tools:
-- Google Analytics
-- Baidu Analytics
-- 51.la (already integrated)
-
-### 4. How to Optimize SEO
-
-- Complete meta tags (title, description, keywords)
-- Add sitemap.xml
-- Submit to search engines
-- Optimize page load speed
-
-## Tech Stack
-
-- HTML5
-- CSS3
-- JavaScript (jQuery)
-- Bootstrap 4
-- Font Awesome 5
-
-## References
-
-- [Nginx Documentation](https://nginx.org/en/docs/)
-- [Vercel Deployment Docs](https://vercel.com/docs)
-- [Let's Encrypt](https://letsencrypt.org/)
+- HTML5 + CSS3 (CSS variables, `color-mix`, responsive grid)
+- Vanilla JavaScript (no framework, no runtime dependencies)
+- Node.js static generation scripts (development only)
 
 ## License
 
 MIT License
-
-## Contributing
-
-Issues and Pull Requests are welcome!
-
-## Contact
-
-- GitHub: https://github.com/geeeeeeeek
-- Website: https://web.gitapp.cn
-- Email: kefu308@gmail.com
-
----
-
-⭐ If this project helps you, please give it a Star!

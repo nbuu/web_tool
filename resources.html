@@ -4,13 +4,22 @@
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#f9f9f9" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fa" />
     <title>网盘资源分享 - 在线工具网</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
     <link rel="shortcut icon" href="./assets/images/favicon.png" />
     <meta name="keywords" content="网盘资源,资源分享,百度网盘,阿里云盘,夸克网盘,在线工具网" />
     <meta name="description" content="精选网盘资源分享：软件、影视、学习资料、电子书等，提取码一键复制。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://web.gitapp.cn/resources.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Web Navigator" />
+    <meta property="og:title" content="网盘资源分享 - 在线工具网" />
+    <meta property="og:description" content="精选网盘资源分享：软件、影视、学习资料、电子书等，提取码一键复制。" />
+    <meta property="og:url" content="https://web.gitapp.cn/resources.html" />
+    <meta property="og:image" content="https://web.gitapp.cn/assets/images/webstack_banner_cn.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" id="block-library-css"
         href="./assets/css/block-library.min-5.6.2.css" type="text/css" media="all" />
@@ -376,6 +385,31 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* 语言切换 */
+        .res-lang {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 50;
+            border: 1px solid #dfe3ee;
+            border-radius: 999px;
+            padding: 3px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+        .res-lang .lang-btn {
+            color: #5b6270;
+            border-radius: 999px;
+        }
+        .res-lang .lang-btn:hover {
+            background: #eef1f8;
+            color: #333;
+        }
+        .res-lang .lang-btn.active {
+            background: #6a8dff;
+            color: #fff;
+        }
+
         /* 响应式 */
         @media (max-width: 600px) {
             .res-hero h1 { font-size: 24px; }
@@ -383,20 +417,129 @@
             .res-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <style>
+        /* 品牌配色统一：复用 custom-style.css 中的 Design Tokens */
+        body { background: #F4F6FA; }
+        .res-hero {
+            background:
+                radial-gradient(120% 120% at 12% 0%, rgba(34, 193, 220, 0.35) 0%, rgba(34, 193, 220, 0) 45%),
+                linear-gradient(135deg, #2448BE 0%, #3B6CF6 55%, #5B8CFF 100%);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px -18px rgba(36, 72, 190, 0.55);
+            padding: 44px 24px 34px;
+            margin-bottom: 24px;
+        }
+        .res-hero-logo {
+            width: 46px;
+            height: 46px;
+            display: block;
+            margin: 0 auto 14px;
+            border-radius: 13px;
+            box-shadow: 0 10px 24px -8px rgba(8, 16, 40, 0.45);
+        }
+        .res-hero h1 { font-size: 28px; letter-spacing: 0.5px; }
+        .res-hero .res-count {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-weight: 500;
+        }
+        .res-toolbar {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .res-search i { color: var(--ink-400); }
+        .res-search input {
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            color: var(--ink-900);
+        }
+        .res-search input::placeholder { color: var(--ink-400); }
+        .res-search input:focus {
+            border-color: var(--brand-400);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(59, 108, 246, 0.12);
+        }
+        .res-cat {
+            border-color: var(--line);
+            color: var(--ink-700);
+        }
+        .res-cat:hover { border-color: var(--brand-400); color: var(--brand-600); }
+        .res-cat.active {
+            background: var(--brand-500);
+            border-color: var(--brand-500);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px -6px rgba(59, 108, 246, 0.55);
+        }
+        .res-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+        }
+        .res-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-200);
+            box-shadow: var(--shadow-md);
+        }
+        .res-card-icon { border-radius: 10px; }
+        .res-card-title { color: var(--ink-900); font-weight: 600; }
+        .res-card-desc { color: var(--ink-500); }
+        .res-tag.cat { background: var(--brand-50); color: var(--brand-600); }
+        .res-tag.size, .res-tag.date { background: var(--surface-2); color: var(--ink-500); }
+        .res-card-foot { border-top-color: var(--line); }
+        .res-pwd { color: var(--ink-700); }
+        .res-pwd code { background: var(--surface-2); color: #C2410C; }
+        .res-copy-btn { background: var(--surface-2); color: var(--brand-600); }
+        .res-copy-btn:hover { background: var(--brand-50); }
+        .res-go { background: var(--brand-500); border-radius: 9px; }
+        .res-go:hover { background: var(--brand-600); }
+        .back-home a {
+            color: var(--brand-600);
+            border-color: var(--brand-100);
+            background: var(--surface);
+        }
+        .back-home a:hover {
+            background: var(--brand-500);
+            border-color: var(--brand-500);
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -10px rgba(59, 108, 246, 0.55);
+        }
+        .res-empty i { color: var(--brand-200); }
+        .res-toast {
+            background: #0F1B33;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+        }
+        .res-lang {
+            border-color: var(--line);
+            box-shadow: var(--shadow-sm);
+        }
+        .res-lang .lang-btn { color: var(--ink-500); }
+        .res-lang .lang-btn:hover { background: var(--surface-2); color: var(--ink-900); }
+        .res-lang .lang-btn.active { background: var(--brand-500); color: #FFFFFF; }
+    </style>
 </head>
 
 <body class="io-grey-mode">
+    <div class="lang-switch res-lang">
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn active" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
     <div class="res-container">
         <div class="res-hero">
-            <h1><i class="fas fa-cloud-download-alt"></i> 网盘资源分享</h1>
-            <p>精选软件、影视、学习资料等优质资源，提取码一键复制</p>
+            <img src="./assets/images/logo-mark.svg" width="46" height="46" class="res-hero-logo" alt="tool25.com">
+            <h1><i class="fas fa-cloud-download-alt"></i> <span data-i18n="res_hero_title">网盘资源分享</span></h1>
+            <p data-i18n="res_hero_desc">精选软件、影视、学习资料等优质资源，提取码一键复制</p>
             <span class="res-count" id="resCount">共 0 个资源</span>
         </div>
 
         <div class="res-toolbar">
             <div class="res-search">
                 <i class="fas fa-search"></i>
-                <input type="text" id="resSearch" placeholder="搜索资源名称、关键词…" autocomplete="off" />
+                <input type="text" id="resSearch" placeholder="搜索资源名称、关键词…" autocomplete="off" data-i18n-placeholder="res_search_placeholder" />
             </div>
             <div class="res-cats" id="resCats"><!-- 分类按钮由 JS 生成 --></div>
         </div>
@@ -404,13 +547,14 @@
         <div class="res-grid" id="resGrid"><!-- 资源卡片由 JS 生成 --></div>
 
         <div class="back-home">
-            <a href="/"><i class="fas fa-home"></i> 返回首页</a>
+            <a href="/"><i class="fas fa-home"></i> <span data-i18n="res_back_home">返回首页</span></a>
         </div>
     </div>
 
     <!-- Toast -->
     <div class="res-toast" id="resToast">已复制提取码</div>
 
+    <script type="text/javascript" src="./assets/js/i18n.js"></script>
     <script>
         /* ============================================================
          *  网盘资源数据 —— 在这里增加你的资源即可
@@ -429,22 +573,22 @@
 
         /* 分类定义：key -> [名称, 图标, 颜色] */
         var CATEGORIES = {
-            software: { name: '软件', icon: 'fa-cube', color: '#6a8dff' },
-            movie:    { name: '影视', icon: 'fa-film', color: '#e8590c' },
-            study:    { name: '学习资料', icon: 'fa-graduation-cap', color: '#13b86b' },
-            book:     { name: '电子书', icon: 'fa-book', color: '#b06aff' },
-            game:     { name: '游戏', icon: 'fa-gamepad', color: '#e0457b' },
-            other:    { name: '其他', icon: 'fa-box-open', color: '#6b7280' }
+            software: { name: '软件', nameKey: 'cat_software', icon: 'fa-cube', color: '#3B6CF6' },
+            movie:    { name: '影视', nameKey: 'cat_movie', icon: 'fa-film', color: '#F97316' },
+            study:    { name: '学习资料', nameKey: 'cat_study', icon: 'fa-graduation-cap', color: '#10B981' },
+            book:     { name: '电子书', nameKey: 'cat_book', icon: 'fa-book', color: '#8B5CF6' },
+            game:     { name: '游戏', nameKey: 'cat_game', icon: 'fa-gamepad', color: '#EC4899' },
+            other:    { name: '其他', nameKey: 'cat_other', icon: 'fa-box-open', color: '#64748B' }
         };
 
         /* 网盘类型定义：key -> [名称, 图标, 颜色] */
         var DISKS = {
-            baidu:  { name: '百度网盘', icon: 'fa-cloud', color: '#06a7ff' },
-            aliyun: { name: '阿里云盘', icon: 'fa-cloud', color: '#ff6a00' },
-            quark:  { name: '夸克网盘', icon: 'fa-cloud', color: '#5b8def' },
-            pan123: { name: '123网盘',  icon: 'fa-cloud', color: '#2c2e3a' },
-            xunlei: { name: '迅雷云盘', icon: 'fa-cloud', color: '#1e9fff' },
-            other:  { name: '其他网盘', icon: 'fa-cloud', color: '#6b7280' }
+            baidu:  { name: '百度网盘', nameKey: 'disk_baidu', icon: 'fa-cloud', color: '#06a7ff' },
+            aliyun: { name: '阿里云盘', nameKey: 'disk_aliyun', icon: 'fa-cloud', color: '#ff6a00' },
+            quark:  { name: '夸克网盘', nameKey: 'disk_quark', icon: 'fa-cloud', color: '#5b8def' },
+            pan123: { name: '123网盘',  nameKey: 'disk_pan123', icon: 'fa-cloud', color: '#2c2e3a' },
+            xunlei: { name: '迅雷云盘', nameKey: 'disk_xunlei', icon: 'fa-cloud', color: '#1e9fff' },
+            other:  { name: '其他网盘', nameKey: 'disk_other', icon: 'fa-cloud', color: '#6b7280' }
         };
 
         /* ====== 资源列表（在这里添加你的资源） ====== */
@@ -641,12 +785,25 @@
                     .replace(/'/g, '&#39;');
             }
 
+            function tr(key, fallback, vars) {
+                var lang = window.getCurrentLang ? window.getCurrentLang() : 'zh';
+                var dict = (window.i18nData && window.i18nData[lang]) || {};
+                var str = dict[key] !== undefined ? dict[key] : (fallback !== undefined ? fallback : key);
+                if (vars) {
+                    Object.keys(vars).forEach(function (k) {
+                        str = str.replace('{' + k + '}', vars[k]);
+                    });
+                }
+                return str;
+            }
+
             function renderCats() {
-                var html = '<span class="res-cat active" data-cat="all">全部</span>';
+                var html = '<span class="res-cat' + (activeCat === 'all' ? ' active' : '') + '" data-cat="all">' +
+                    tr('res_all', '全部') + '</span>';
                 Object.keys(CATEGORIES).forEach(function (key) {
                     var c = CATEGORIES[key];
-                    html += '<span class="res-cat" data-cat="' + key + '">' +
-                        '<i class="fas ' + c.icon + '"></i> ' + escapeHtml(c.name) + '</span>';
+                    html += '<span class="res-cat' + (activeCat === key ? ' active' : '') + '" data-cat="' + key + '">' +
+                        '<i class="fas ' + c.icon + '"></i> ' + escapeHtml(tr(c.nameKey, c.name)) + '</span>';
                 });
                 catsBox.innerHTML = html;
             }
@@ -661,12 +818,12 @@
                     return catOk && kwOk;
                 });
 
-                countEl.textContent = '共 ' + list.length + ' 个资源';
+                countEl.textContent = tr('res_count', '共 {n} 个资源', { n: list.length });
 
                 if (list.length === 0) {
                     grid.innerHTML =
                         '<div class="res-empty"><i class="far fa-folder-open"></i>' +
-                        '<p>没有找到匹配的资源</p></div>';
+                        '<p>' + escapeHtml(tr('res_empty', '没有找到匹配的资源')) + '</p></div>';
                     return;
                 }
 
@@ -676,11 +833,11 @@
                     var disk = DISKS[r.disk] || DISKS.other;
 
                     var pwdHtml = r.pwd
-                        ? '<span class="res-pwd"><i class="fas fa-key"></i> 提取码：<code>' +
+                        ? '<span class="res-pwd"><i class="fas fa-key"></i> ' + escapeHtml(tr('res_pwd_label', '提取码：')) + '<code>' +
                           escapeHtml(r.pwd) + '</code></span>' +
                           '<button class="res-copy-btn" data-pwd="' + escapeHtml(r.pwd) + '">' +
-                          '<i class="far fa-copy"></i> 复制</button>'
-                        : '<span class="res-pwd" style="color:#bbb"><i class="fas fa-unlock"></i> 无需提取码</span>';
+                          '<i class="far fa-copy"></i> ' + escapeHtml(tr('res_copy', '复制')) + '</button>'
+                        : '<span class="res-pwd" style="color:#bbb"><i class="fas fa-unlock"></i> ' + escapeHtml(tr('res_no_pwd', '无需提取码')) + '</span>';
 
                     html +=
                         '<div class="res-card">' +
@@ -692,9 +849,9 @@
                             (r.desc ? '<p class="res-card-desc">' + escapeHtml(r.desc) + '</p>' : '') +
                             '<div class="res-card-meta">' +
                                 '<span class="res-tag disk" style="background:' + disk.color + '">' +
-                                    '<i class="fas ' + disk.icon + '"></i> ' + escapeHtml(disk.name) + '</span>' +
+                                    '<i class="fas ' + disk.icon + '"></i> ' + escapeHtml(tr(disk.nameKey, disk.name)) + '</span>' +
                                 '<span class="res-tag cat"><i class="fas ' + cat.icon + '"></i> ' +
-                                    escapeHtml(cat.name) + '</span>' +
+                                    escapeHtml(tr(cat.nameKey, cat.name)) + '</span>' +
                                 (r.size ? '<span class="res-tag size"><i class="fas fa-database"></i> ' +
                                     escapeHtml(r.size) + '</span>' : '') +
                                 (r.date ? '<span class="res-tag date"><i class="far fa-calendar"></i> ' +
@@ -702,8 +859,8 @@
                             '</div>' +
                             '<div class="res-card-foot">' +
                                 pwdHtml +
-                                '<a class="res-go" href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener">' +
-                                    '前往网盘 <i class="fas fa-arrow-right"></i></a>' +
+                                '<a class="res-go" href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer nofollow">' +
+                                    escapeHtml(tr('res_open', '前往网盘')) + ' <i class="fas fa-arrow-right"></i></a>' +
                             '</div>' +
                         '</div>';
                 });
@@ -741,11 +898,11 @@
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(pwd).then(function () {
                         btn.classList.add('copied');
-                        btn.innerHTML = '<i class="fas fa-check"></i> 已复制';
-                        showToast('提取码已复制：' + pwd);
+                        btn.innerHTML = '<i class="fas fa-check"></i> ' + escapeHtml(tr('res_copied', '已复制'));
+                        showToast(tr('res_toast', '提取码已复制：{pwd}', { pwd: pwd }));
                         setTimeout(function () {
                             btn.classList.remove('copied');
-                            btn.innerHTML = '<i class="far fa-copy"></i> 复制';
+                            btn.innerHTML = '<i class="far fa-copy"></i> ' + escapeHtml(tr('res_copy', '复制'));
                         }, 1500);
                     });
                 } else {
@@ -756,8 +913,14 @@
                     ta.select();
                     try { document.execCommand('copy'); } catch (err) {}
                     document.body.removeChild(ta);
-                    showToast('提取码已复制：' + pwd);
+                    showToast(tr('res_toast', '提取码已复制：{pwd}', { pwd: pwd }));
                 }
+            });
+
+            document.addEventListener('languagechange', function () {
+                document.title = tr('res_title', '网盘资源分享 - 在线工具网');
+                renderCats();
+                render();
             });
 
             renderCats();

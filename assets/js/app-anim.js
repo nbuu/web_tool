@@ -1,4 +1,9 @@
-(function($){ 
+(function($){
+    function searchPlaceholder($el) {
+        var lang = window.getCurrentLang ? window.getCurrentLang() : 'zh';
+        var zh = $el.data('placeholder-zh');
+        return (lang === 'zh' && zh) ? zh : $el.data('placeholder');
+    }
     $(document).ready(function(){
         // 侧栏菜单初始状态设置
         if(theme.minNav != '1')trigger_resizable(true);
@@ -218,6 +223,10 @@
         })
     });
     function switch_mode(){
+        if (typeof window.updateNightModeUI === 'function') {
+            window.updateNightModeUI();
+            return;
+        }
         if($('body').hasClass('io-black-mode')){
             if($(".switch-dark-mode").attr("data-original-title"))
                 $(".switch-dark-mode").attr("data-original-title","日间模式");
@@ -367,7 +376,6 @@
     });
     //菜单栏最小化
     $('#mini-button').on('click',function(){
-        console.log('start trigger_lsm_mini');
         trigger_lsm_mini(true);
 
     });
@@ -377,19 +385,15 @@
 	    //221024: 调整左导航展开时,点击图标锚定定位失效
             //$('.sidebar-nav .change-href').attr('href','javascript:;');
             $('.sidebar-menu ul ul').css("display", "none");
-	    console.log('checked=true');
             if(isNoAnim){
-		console.log('isNoAnim=true');
                 $('.sidebar-nav').removeClass('animate-nav');
                 $('.sidebar-nav').width(170);
             }
             else{
-		console.log('isNoAnim=false');
                 $('.sidebar-nav').addClass('animate-nav');
                 $('.sidebar-nav').stop().animate({width: 170},200);
             }
         }else{
-            console.log('checked=false');
             $('.sidebar-item.sidebar-show').removeClass('sidebar-show');
             $('.sidebar-menu ul').removeAttr('style');
             $('.sidebar-nav').addClass('mini-sidebar');
@@ -620,7 +624,6 @@
             sites = getItem("myLinks");
         for (var i = 0; i < sites.length; i++){
             if ( parseInt(sites[i].id) === parseInt(id)) {
-                console.log(sites[i].id, id);
                 sites.splice(i, 1);
                 break;
             }
@@ -633,7 +636,6 @@
             sites = getItem("livelists");
         for (var i = 0; i < sites.length; i++){
             if ( parseInt(sites[i].id) === parseInt(id)) {
-                console.log(sites[i].id, id);
                 sites.splice(i, 1);
                 break;
             }
@@ -827,7 +829,7 @@
         $('.hide-type-list input:radio[name="type2"]:checked').parents(".search-group").addClass("s-current");
 
         $(".super-search-fm").attr("action",$('.hide-type-list input:radio:checked').val());
-        $(".search-key").attr("placeholder",$('.hide-type-list input:radio:checked').data("placeholder")); 
+        $(".search-key").attr("placeholder",searchPlaceholder($('.hide-type-list input:radio:checked'))); 
         if(window.localStorage.getItem("searchlist")=='type-zhannei'){
             $(".search-key").attr("zhannei","true"); 
         }
@@ -846,7 +848,7 @@
         var parent = $(this).parents(".s-search");
         window.localStorage.setItem("searchlist", $(this).attr("id").replace("m_",""));
         parent.children(".super-search-fm").attr("action",$(this).val());
-        parent.find(".search-key").attr("placeholder",$(this).data("placeholder"));
+        parent.find(".search-key").attr("placeholder",searchPlaceholder($(this)));
 
         if($(this).attr('id')=="type-zhannei" || $(this).attr('id')=="m_type-zhannei")
             parent.find(".search-key").attr("zhannei","true");
@@ -863,135 +865,6 @@
         else{
             window.open( $(this).attr("action") + key);
             return false;
-        }
-    });
-    function getSmartTipsGoogle(value,parents) {
-        $.ajax({
-            type: "GET",
-            url: "//suggestqueries.google.com/complete/search?client=firefox&callback=iowenHot",
-            async: true,
-            data: { q: value },
-            dataType: "jsonp",
-            jsonp: "callback",
-            success: function(res) {
-                var list = parents.children(".search-smart-tips");
-                list.children("ul").text("");
-                tipsList = res[1].length;
-                if (tipsList) {
-                    for (var i = 0; i < tipsList; i++) {
-                        list.children("ul").append("<li>" + res[1][i] + "</li>");
-                        list.find("li").eq(i).click(function() {
-                            var keyword = $(this).html();
-                            parents.find(".smart-tips.search-key").val(keyword);
-                            parents.children(".super-search-fm").submit();
-                            list.slideUp(200);
-                        });
-                    };
-                    list.slideDown(200);
-                } else {
-                    list.slideUp(200)
-                }
-            },
-            error: function(res) {
-                tipsList = 0;
-            }
-        })
-    }
-    function getSmartTipsBaidu(value,parents) {
-        $.ajax({
-            type: "GET",
-            url: "//sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?cb=iowenHot",
-            async: true,
-            data: { wd: value },
-            dataType: "jsonp",
-            jsonp: "cb",
-            success: function(res) {
-                var list = parents.children(".search-smart-tips");
-                list.children("ul").text("");
-                tipsList = res.s.length;
-                if (tipsList) {
-                    for (var i = 0; i < tipsList; i++) {
-                        list.children("ul").append("<li>" + res.s[i] + "</li>");
-                        list.find("li").eq(i).click(function() {
-                            var keyword = $(this).html();
-                            parents.find(".smart-tips.search-key").val(keyword);
-                            parents.children(".super-search-fm").submit();
-                            list.slideUp(200);
-                        });
-                    };
-                    list.slideDown(200);
-                } else {
-                    list.slideUp(200)
-                }
-            },
-            error: function(res) {
-                tipsList = 0;
-            }
-        })
-    }
-    var listIndex = -1;
-    var parent;
-    var tipsList = 0;
-    var isZhannei = false;
-    $(document).on("blur", ".smart-tips.search-key", function() {
-        parent = '';
-        $(".search-smart-tips").delay(150).slideUp(200)
-    });
-    $(document).on("focus", ".smart-tips.search-key", function() {
-        isZhannei = $(this).attr('zhannei')!=''?true:false;
-        parent = $(this).parents('#search');
-        if ($(this).val() && !isZhannei) {
-            switch(theme.hotWords) {
-                case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
-                    break;
-                case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
-                    break;
-                default: 
-            } 
-        }
-    });
-    $(document).on("keyup", ".smart-tips.search-key", function(e) {
-        isZhannei = $(this).attr('zhannei')!=''?true:false;
-        parent = $(this).parents('#search');
-        if ($(this).val()) {
-            if (e.keyCode == 38 || e.keyCode == 40 || isZhannei) {
-                return
-            }
-            switch(theme.hotWords) {
-                case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
-                    break;
-                case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
-                    break;
-                default: 
-            } 
-            listIndex = -1;
-        } else {
-            $(".search-smart-tips").slideUp(200)
-        }
-    });
-    $(document).on("keydown", ".smart-tips.search-key", function(e) {
-        parent = $(this).parents('#search');
-        if (e.keyCode === 40) {
-            listIndex === (tipsList - 1) ? listIndex = 0 : listIndex++;
-            parent.find(".search-smart-tips ul li").eq(listIndex).addClass("current").siblings().removeClass("current");
-            var hotValue = parent.find(".search-smart-tips ul li").eq(listIndex).html();
-            parent.find(".smart-tips.search-key").val(hotValue)
-        }
-        if (e.keyCode === 38) {
-            if (e.preventDefault) {
-                e.preventDefault()
-            }
-            if (e.returnValue) {
-                e.returnValue = false
-            }
-            listIndex === 0 || listIndex === -1 ? listIndex = (tipsList - 1) : listIndex--;
-            parent.find(".search-smart-tips ul li").eq(listIndex).addClass("current").siblings().removeClass("current");
-            var hotValue = parent.find(".search-smart-tips ul li").eq(listIndex).html();
-            parent.find(".smart-tips.search-key").val(hotValue)
         }
     });
     $('.nav-login-user.dropdown').hover(function(){
@@ -1292,7 +1165,6 @@ function ioConfirm(message, btnCallBack) {
 	}
 	return popup;
 }
-console.log("\n %c WebStack-Hugo 导航主题 By ShumLab %c https://www.shumlab.com/ \n", "color: #ffffff; background: #f1404b; padding:5px 0;", "background: #030307; padding:5px 0;");
 
 /**
  * Minified by jsDelivr using Terser v5.3.5.
@@ -1315,4 +1187,4 @@ console.log("\n %c WebStack-Hugo 导航主题 By ShumLab %c https://www.shumlab.
  * Created at     : 2019-11-14 22:34:00
  * Last modified  : 2019-11-14 22:34:00
  */
-function ChromBookmarkConverter(){this.bookmarks={folders:[]},this.stripUnneededTags=function(a){return a=a.replace(/<p>/gi,""),a=a.replace(/<P>/gi,""),a=a.replace(/<dt>/gi,""),a=a.replace(/<DT>/gi,"")},this.processChromeBookmarksContent=function(a){var c,b=this;a=this.stripUnneededTags(a),c=$.parseHTML(a),$.each(c,function(a,c){if("DL"==c.tagName){var d={type:"folder",title:"未命名",items:[]};b.bookmarks.folders.push(d),b.processDL(c,1,d)}})},this.processDL=function(a,b,c){var d=this,e=0,f={},g={type:"folder",title:"",add_date:"",last_modified:"",items:[]},h={},i=$(a),j=!1;$.each(i.children(),function(a,i){var k,l,m,n,o,p,q,r,s;e+=1,k=b+"."+e,1==j&&i.tagName.toLowerCase()!="DL".toLowerCase()&&(j=!1,console.log("h3",f),g.items.push(f)),i.tagName.toLowerCase()=="DL".toLowerCase()&&(g={type:"folder",title:f.title,add_date:f.add_date,last_modified:f.last_modified,items:[]},1==j&&(j=!1),d.bookmarks.folders.push(g),d.processDL(i,k,g)),i.tagName.toLowerCase()=="H3".toLowerCase()&&(l=$(i),m=l.text()?l.text():"未命名",n=l.attr("add_date"),o=l.attr("last_modified"),f={type:"header",title:m,add_date:n,last_modified:o},j=!0),"a"==i.tagName.toLowerCase()&&isURL($(i).attr("href"))&&""!=$(i).text()&&(p=$(i),q=p.text(),r=p.attr("href"),s=p.attr("add_date"),p.attr("icon"),h={type:"link",title:q,href:r,add_date:s},c.items.push(h))})}}
+function ChromBookmarkConverter(){this.bookmarks={folders:[]},this.stripUnneededTags=function(a){return a=a.replace(/<p>/gi,""),a=a.replace(/<P>/gi,""),a=a.replace(/<dt>/gi,""),a=a.replace(/<DT>/gi,"")},this.processChromeBookmarksContent=function(a){var c,b=this;a=this.stripUnneededTags(a),c=$.parseHTML(a),$.each(c,function(a,c){if("DL"==c.tagName){var d={type:"folder",title:"未命名",items:[]};b.bookmarks.folders.push(d),b.processDL(c,1,d)}})},this.processDL=function(a,b,c){var d=this,e=0,f={},g={type:"folder",title:"",add_date:"",last_modified:"",items:[]},h={},i=$(a),j=!1;$.each(i.children(),function(a,i){var k,l,m,n,o,p,q,r,s;e+=1,k=b+"."+e,1==j&&i.tagName.toLowerCase()!="DL".toLowerCase()&&(j=!1,g.items.push(f)),i.tagName.toLowerCase()=="DL".toLowerCase()&&(g={type:"folder",title:f.title,add_date:f.add_date,last_modified:f.last_modified,items:[]},1==j&&(j=!1),d.bookmarks.folders.push(g),d.processDL(i,k,g)),i.tagName.toLowerCase()=="H3".toLowerCase()&&(l=$(i),m=l.text()?l.text():"未命名",n=l.attr("add_date"),o=l.attr("last_modified"),f={type:"header",title:m,add_date:n,last_modified:o},j=!0),"a"==i.tagName.toLowerCase()&&isURL($(i).attr("href"))&&""!=$(i).text()&&(p=$(i),q=p.text(),r=p.attr("href"),s=p.attr("add_date"),p.attr("icon"),h={type:"link",title:q,href:r,add_date:s},c.items.push(h))})}}

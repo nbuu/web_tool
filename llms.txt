@@ -1,0 +1,40 @@
+# Web Navigator
+
+> Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no ads, no tracking, no login. Curated by a bioinformatics researcher.
+
+Canonical: https://web.gitapp.cn/
+Chinese: https://web.gitapp.cn/zh/
+Tools: https://web.gitapp.cn/html-tools/
+Source: https://github.com/geeeeeeeek/web_tool
+
+## Categories
+
+- [AI Tools](https://web.gitapp.cn/category/ai-tools/): The AI assistants, coding copilots and image generators worth your time — from ChatGPT and Claude to Cursor and ComfyUI. (30 sites)
+- [Developer Tools](https://web.gitapp.cn/category/dev-tools/): Where developers actually work: code hosting, docs, cloud platforms, package registries, API testing and static hosting. (33 sites)
+- [Design & Creative](https://web.gitapp.cn/category/design-tools/): Interface, graphic, 3D and motion tools, plus colour pickers and image optimisers for the full design workflow. (34 sites)
+- [Assets & Inspiration](https://web.gitapp.cn/category/design-assets/): Photos, illustrations, icons, fonts and design inspiration — free and premium libraries curated for quality. (43 sites)
+- [Productivity & Office](https://web.gitapp.cn/category/productivity/): Notes, writing aids, project management, translation and presentation tools that keep the workday moving. (21 sites)
+- [Learning & Reference](https://web.gitapp.cn/category/learning/): Courses, books, papers and reference works for self-learners, students and researchers. (20 sites)
+- [Bioinformatics](https://web.gitapp.cn/category/bioinfo/): Databases, software and sequence-analysis platforms for bioinformatics and life-science research — a signature collection. (16 sites)
+- [Media & Entertainment](https://web.gitapp.cn/category/media/): Video, music, games and film discovery — the platforms people actually use every day. (22 sites)
+- [Communities & News](https://web.gitapp.cn/category/community/): Discussion forums, tech blogs, news outlets and professional networks across the English and Chinese web. (20 sites)
+- [Everyday & Utilities](https://web.gitapp.cn/category/utilities/): Search engines, email, maps, shopping, payments and handy calculators for everyday life. (20 sites)
+
+## Representative sites
+
+- AI Tools: [ChatGPT](https://web.gitapp.cn/site/chat-openai/), [Claude](https://web.gitapp.cn/site/claude/), [Gemini](https://web.gitapp.cn/site/gemini-google/), [Perplexity](https://web.gitapp.cn/site/perplexity/), [Midjourney](https://web.gitapp.cn/site/midjourney/)
+- Developer Tools: [GitHub](https://web.gitapp.cn/site/github/), [MDN Web Docs](https://web.gitapp.cn/site/developer-mozilla/), [Stack Overflow](https://web.gitapp.cn/site/stackoverflow/), [Can I Use](https://web.gitapp.cn/site/caniuse/), [Regex101](https://web.gitapp.cn/site/regex101/)
+- Design & Creative: [Figma](https://web.gitapp.cn/site/figma/), [Sketch](https://web.gitapp.cn/site/sketch/), [Framer](https://web.gitapp.cn/site/framer/), [Blender](https://web.gitapp.cn/site/blender/), [Adobe Photoshop](https://web.gitapp.cn/site/photoshop/)
+- Assets & Inspiration: [Unsplash](https://web.gitapp.cn/site/unsplash/), [Pexels](https://web.gitapp.cn/site/pexels/), [Pixabay](https://web.gitapp.cn/site/pixabay/), [Freepik](https://web.gitapp.cn/site/freepik/), [Dribbble](https://web.gitapp.cn/site/dribbble/)
+- Productivity & Office: [Notion](https://web.gitapp.cn/site/notion/), [Grammarly](https://web.gitapp.cn/site/grammarly/), [Inoreader](https://web.gitapp.cn/site/inoreader/), [Youdao Dictionary](https://web.gitapp.cn/site/youdao/), [Youdao Translate](https://web.gitapp.cn/site/fanyi-youdao/)
+- Learning & Reference: [Wikipedia](https://web.gitapp.cn/site/wikipedia/), [Coursera](https://web.gitapp.cn/site/coursera/), [Duolingo](https://web.gitapp.cn/site/duolingo/), [Goodreads](https://web.gitapp.cn/site/goodreads/), [WeRead](https://web.gitapp.cn/site/weread-qq/)
+- Bioinformatics: [NCBI](https://web.gitapp.cn/site/ncbi-nlm-nih/), [Bioconda](https://web.gitapp.cn/site/anaconda/), [R Project](https://web.gitapp.cn/site/r-project/), [Bioconductor](https://web.gitapp.cn/site/bioconductor/), [Galaxy Project](https://web.gitapp.cn/site/galaxy-project/)
+- Media & Entertainment: [YouTube](https://web.gitapp.cn/site/youtube/), [Netflix](https://web.gitapp.cn/site/netflix/), [Spotify](https://web.gitapp.cn/site/spotify/), [Twitch](https://web.gitapp.cn/site/twitch/), [Vimeo](https://web.gitapp.cn/site/vimeo/)
+- Communities & News: [Reddit](https://web.gitapp.cn/site/reddit/), [Hacker News](https://web.gitapp.cn/site/news-ycombinator/), [Lobste.rs](https://web.gitapp.cn/site/lobste/), [Dev.to](https://web.gitapp.cn/site/dev/), [Medium](https://web.gitapp.cn/site/medium/)
+- Everyday & Utilities: [Google](https://web.gitapp.cn/site/google/), [Bing](https://web.gitapp.cn/site/bing/), [DuckDuckGo](https://web.gitapp.cn/site/duckduckgo/), [Yahoo](https://web.gitapp.cn/site/yahoo/), [Gmail](https://web.gitapp.cn/site/mail-google/)
+
+## Key pages
+
+- [Online tools collection](https://web.gitapp.cn/html-tools/): 1,000+ browser-side utilities (encoders, converters, calculators, developer helpers) that work offline.
+- [Submit a site](https://github.com/geeeeeeeek/web_tool/issues/new): public GitHub issue form.
+- [Sitemap](https://web.gitapp.cn/sitemap.xml)

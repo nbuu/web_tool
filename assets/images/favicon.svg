@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="wn-fav" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B8CFF"/>
+      <stop offset="1" stop-color="#2456E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#wn-fav)"/>
+  <path d="M19.6 8.2 L28.6 29.2 L19.6 24.4 L10.6 29.2 Z" fill="#FFFFFF"/>
+  <circle cx="28.2" cy="11.8" r="2.8" fill="#5FE3F5"/>
+</svg>

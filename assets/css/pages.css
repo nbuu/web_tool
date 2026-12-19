@@ -1,0 +1,113 @@
+/* Web Navigator — static pages (category / site detail) */
+.page-main { padding: 26px 0 60px; }
+.page-shell { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Breadcrumbs */
+.breadcrumb { margin-bottom: 16px; }
+.breadcrumb ol {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--ink-500);
+}
+.breadcrumb li { display: inline-flex; align-items: center; gap: 6px; }
+.breadcrumb li + li::before { content: "/"; color: var(--ink-400); }
+.breadcrumb a:hover { color: var(--brand-600); }
+.breadcrumb [aria-current="page"] { color: var(--ink-700); font-weight: 500; }
+
+/* Page head */
+.page-head {
+  display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px;
+}
+.page-head .cat-icon { width: 40px; height: 40px; border-radius: 12px; }
+.page-head .cat-icon svg { width: 20px; height: 20px; }
+.page-head-text { min-width: 0; }
+.page-head h1 {
+  margin: 0 0 6px; font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; line-height: 1.18; letter-spacing: -.015em;
+}
+.page-lead { margin: 0; max-width: 740px; font-size: 15px; color: var(--ink-500); }
+.page-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Site detail */
+.site-detail {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start;
+  margin-bottom: 36px;
+}
+.detail-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 22px; box-shadow: var(--shadow-xs);
+}
+.site-big { display: flex; gap: 16px; align-items: flex-start; }
+.site-big-logo {
+  flex: 0 0 auto; width: 72px; height: 72px; border-radius: 18px; padding: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.site-big-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+html[data-theme="dark"] .site-big-logo img { background: rgba(255, 255, 255, .92); border-radius: 8px; padding: 3px; }
+.site-big-body { min-width: 0; }
+.site-big-body h1 { margin: 0 0 6px; font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; line-height: 1.18; letter-spacing: -.015em; }
+.site-big-desc { margin: 0; font-size: 14.5px; color: var(--ink-700); line-height: 1.6; }
+.site-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 500; color: var(--ink-500);
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.visit-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 11px;
+  background: var(--brand-500); color: #fff; font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow-md); transition: background-color .15s, transform .15s;
+}
+.visit-btn:hover { background: var(--brand-600); }
+.visit-btn:active { transform: scale(.98); }
+.visit-btn svg { width: 15px; height: 15px; }
+.back-link { font-size: 13px; font-weight: 500; color: var(--ink-500); display: inline-flex; align-items: center; gap: 4px; }
+.back-link:hover { color: var(--brand-600); }
+.visit-url { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-400); word-break: break-all; }
+
+.info-card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.info-list { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; font-size: 13px; }
+.info-list dt { color: var(--ink-400); }
+.info-list dd { margin: 0; color: var(--ink-700); word-break: break-word; }
+.info-list dd a { color: var(--brand-600); }
+.info-list dd a:hover { text-decoration: underline; }
+
+/* Discovery / related sections */
+.page-section { margin-bottom: 34px; }
+.page-section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.page-section-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.page-section-head .cat-count { margin-left: 0; }
+.page-section-head .cat-more { margin-left: auto; }
+.related-more { margin-top: 14px; }
+.alt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.alt-card {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow-xs);
+  transition: border-color .15s, transform .2s, box-shadow .2s;
+}
+.alt-card:hover { border-color: var(--brand-200); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.alt-card img { width: 34px; height: 34px; border-radius: 9px; object-fit: contain; background: var(--surface-2); border: 1px solid var(--line); padding: 5px; flex: 0 0 auto; }
+.alt-card-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.alt-card-name { font-size: 13.5px; font-weight: 600; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alt-card-desc { font-size: 12px; color: var(--ink-500); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.cat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-700);
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.cat-chip:hover { border-color: var(--brand-200); color: var(--brand-600); background: var(--brand-50); }
+.cat-chip .count { font-style: normal; font-size: 11.5px; color: var(--ink-400); }
+
+/* Static pages reuse footer / header from app.css */
+@media (max-width: 860px) {
+  .site-detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .page-shell { padding: 0 14px; }
+  .detail-card { padding: 16px; }
+  .site-big { flex-direction: column; gap: 12px; }
+  .site-big-logo { width: 60px; height: 60px; border-radius: 15px; }
+  .page-head { gap: 10px; }
+}

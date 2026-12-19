@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <meta name="theme-color" content="#0a0a0f" />
-    <link rel="manifest" href="manifest.json" />
+    <script>if(location.protocol==='http:'||location.protocol==='https:'){var l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);}</script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="WebUtils - 纯前端工具集" />
@@ -203,8 +203,7 @@
 
     <!-- Runtime Core (Theme, Analytics, SW) -->
     <script src="assets/js/tool-chrome.js"></script>
-    <!-- PWA -->
-    <link rel="manifest" href="/manifest.json" />
+    <!-- PWA (manifest injected over http/https only; file:// blocks it via CORS) -->
     <link
       rel="icon"
       type="image/png"
@@ -244,7 +243,7 @@
               <span class="stat-label">分类</span>
             </div>
           </div>
-          <a href="../" class="nav-back" title="返回导航站" aria-label="返回导航站">
+          <a href="../index.html" class="nav-back" title="返回导航站" aria-label="返回导航站">
             <span>← 返回导航站</span>
           </a>
           <button class="theme-toggle" id="theme-toggle" aria-label="切换主题">

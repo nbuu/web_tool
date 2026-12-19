@@ -1,0 +1,2022 @@
+{
+ "哔哩哔哩": {
+  "name": "哔哩哔哩",
+  "key": "site_bilibili",
+  "desc": "Bilibili, danmaku video platform.",
+  "descZh": "哔哩哔哩，弹幕视频平台。",
+  "url": "https://www.bilibili.com/",
+  "icon": "assets/images/logos/哔哩哔哩.png",
+  "alt": "Bilibili",
+  "oldCat": "common_tools"
+ },
+ "开源中国": {
+  "name": "开源中国",
+  "key": "site_oschina",
+  "desc": "Chinese open source tech community.",
+  "descZh": "中文开源技术社区。",
+  "url": "https://www.oschina.net/",
+  "icon": "assets/images/logos/开源中国.jpg",
+  "alt": "OSChina",
+  "oldCat": "common_tools"
+ },
+ "公众号平台": {
+  "name": "公众号平台",
+  "key": "site_wechat_official",
+  "desc": "WeChat Official Account platform.",
+  "descZh": "微信公众号内容发布与管理平台。",
+  "url": "https://mp.weixin.qq.com/",
+  "icon": "assets/images/logos/微信公众号.png",
+  "alt": "WeChat Official Account",
+  "oldCat": "common_tools"
+ },
+ "GitHub": {
+  "name": "GitHub",
+  "key": "",
+  "desc": "GitHub open source community.",
+  "descZh": "GitHub 开源代码托管社区。",
+  "url": "https://github.com/",
+  "icon": "assets/images/logos/github.jpg",
+  "alt": "GitHub",
+  "oldCat": "common_tools"
+ },
+ "在线ps": {
+  "name": "在线ps",
+  "key": "site_online_ps",
+  "desc": "One-click photo editing and cutout tool",
+  "descZh": "一键在线修图与抠图工具。",
+  "url": "https://zaixianps.net/",
+  "icon": "assets/images/logos/inoreader.jpg",
+  "alt": "Online PS",
+  "oldCat": "common_tools"
+ },
+ "房贷计算器": {
+  "name": "房贷计算器",
+  "key": "site_mortgage_calc",
+  "desc": "Mortgage rate calculator",
+  "descZh": "房贷利率计算工具。",
+  "url": "https://fangdai.gitapp.cn",
+  "icon": "assets/images/logos/awesome_design_systems.png",
+  "alt": "Mortgage Calculator",
+  "oldCat": "common_tools"
+ },
+ "m3u8在线播放器": {
+  "name": "m3u8在线播放器",
+  "key": "site_m3u8_player",
+  "desc": "M3U8/HLS online video player",
+  "descZh": "M3U8/HLS 在线视频播放器。",
+  "url": "https://m3u8player.org/",
+  "icon": "assets/images/logos/Material_Design.png",
+  "alt": "M3U8 Player",
+  "oldCat": "common_tools"
+ },
+ "在线工具助手": {
+  "name": "在线工具助手",
+  "key": "site_online_tools",
+  "desc": "Common development tools",
+  "descZh": "常用开发工具集合。",
+  "url": "https://tool.lu/en_US/",
+  "icon": "assets/images/logos/mdx.png",
+  "alt": "Tool Assistant",
+  "oldCat": "common_tools"
+ },
+ "知乎": {
+  "name": "知乎",
+  "key": "site_zhihu",
+  "desc": "Zhihu Q&A community.",
+  "descZh": "知乎问答社区。",
+  "url": "https://www.zhihu.com/",
+  "icon": "assets/images/logos/知乎.png",
+  "alt": "知乎",
+  "oldCat": "common_tools"
+ },
+ "V2EX": {
+  "name": "V2EX",
+  "key": "",
+  "desc": "Community for creative workers.",
+  "descZh": "创意工作者的社区。",
+  "url": "https://www.v2ex.com/",
+  "icon": "assets/images/logos/v2ex.jpg",
+  "alt": "V2EX",
+  "oldCat": "common_tools"
+ },
+ "Google": {
+  "name": "Google",
+  "key": "",
+  "desc": "The world's most popular search engine.",
+  "descZh": "全球最流行的搜索引擎。",
+  "url": "https://www.google.com/",
+  "icon": "assets/images/logos/google.png",
+  "alt": "Google",
+  "oldCat": "common_tools"
+ },
+ "Bing": {
+  "name": "Bing",
+  "key": "",
+  "desc": "Microsoft search engine with AI-powered results.",
+  "descZh": "微软搜索引擎，支持 AI 智能结果。",
+  "url": "https://www.bing.com/",
+  "icon": "assets/images/logos/bing.png",
+  "alt": "Bing",
+  "oldCat": "common_tools"
+ },
+ "DuckDuckGo": {
+  "name": "DuckDuckGo",
+  "key": "",
+  "desc": "Privacy-first search engine, no tracking.",
+  "descZh": "注重隐私、无追踪的搜索引擎。",
+  "url": "https://duckduckgo.com/",
+  "icon": "assets/images/logos/duckduckgo.png",
+  "alt": "DuckDuckGo",
+  "oldCat": "common_tools"
+ },
+ "Yahoo": {
+  "name": "Yahoo",
+  "key": "",
+  "desc": "Classic web portal with news, email and search.",
+  "descZh": "经典门户网站，提供新闻、邮箱与搜索。",
+  "url": "https://www.yahoo.com/",
+  "icon": "assets/images/logos/yahoo.png",
+  "alt": "Yahoo",
+  "oldCat": "common_tools"
+ },
+ "Wikipedia": {
+  "name": "Wikipedia",
+  "key": "",
+  "desc": "Free online encyclopedia with 60M+ articles.",
+  "descZh": "自由开放的在线百科全书，收录 6000 万+ 词条。",
+  "url": "https://www.wikipedia.org/",
+  "icon": "assets/images/logos/wikipedia.png",
+  "alt": "Wikipedia",
+  "oldCat": "common_tools"
+ },
+ "Reddit": {
+  "name": "Reddit",
+  "key": "",
+  "desc": "The front page of the internet.",
+  "descZh": "互联网的头版社区。",
+  "url": "https://www.reddit.com/",
+  "icon": "assets/images/logos/reddit.png",
+  "alt": "Reddit",
+  "oldCat": "common_tools"
+ },
+ "Gmail": {
+  "name": "Gmail",
+  "key": "",
+  "desc": "Free email service by Google with 15GB storage.",
+  "descZh": "Google 提供的免费邮箱，15GB 存储空间。",
+  "url": "https://mail.google.com/",
+  "icon": "assets/images/logos/gmail.png",
+  "alt": "Gmail",
+  "oldCat": "common_tools"
+ },
+ "ChatGPT": {
+  "name": "ChatGPT",
+  "key": "",
+  "desc": "Advanced AI chatbot by OpenAI.",
+  "descZh": "OpenAI 推出的先进 AI 对话助手。",
+  "url": "https://chat.openai.com/",
+  "icon": "assets/images/logos/chatgpt.png",
+  "alt": "ChatGPT",
+  "oldCat": "ai_tools"
+ },
+ "Claude": {
+  "name": "Claude",
+  "key": "",
+  "desc": "AI assistant by Anthropic.",
+  "descZh": "Anthropic 推出的 AI 助手。",
+  "url": "https://claude.ai/",
+  "icon": "assets/images/logos/claude.png",
+  "alt": "Claude",
+  "oldCat": "ai_tools"
+ },
+ "Gemini": {
+  "name": "Gemini",
+  "key": "",
+  "desc": "Multimodal AI by Google.",
+  "descZh": "Google 推出的多模态 AI。",
+  "url": "https://gemini.google.com/",
+  "icon": "assets/images/logos/gemini.png",
+  "alt": "Gemini",
+  "oldCat": "ai_tools"
+ },
+ "Perplexity": {
+  "name": "Perplexity",
+  "key": "",
+  "desc": "AI-powered answer engine.",
+  "descZh": "AI 驱动的答案搜索引擎。",
+  "url": "https://www.perplexity.ai/",
+  "icon": "assets/images/logos/perplexity.png",
+  "alt": "Perplexity",
+  "oldCat": "ai_tools"
+ },
+ "Midjourney": {
+  "name": "Midjourney",
+  "key": "",
+  "desc": "AI image generation from text prompts.",
+  "descZh": "根据文字提示生成 AI 图像。",
+  "url": "https://www.midjourney.com/",
+  "icon": "assets/images/logos/midjourney.png",
+  "alt": "Midjourney",
+  "oldCat": "ai_tools"
+ },
+ "Hugging Face": {
+  "name": "Hugging Face",
+  "key": "",
+  "desc": "Open-source AI models and datasets.",
+  "descZh": "开源 AI 模型与数据集社区。",
+  "url": "https://huggingface.co/",
+  "icon": "assets/images/logos/hugging-face.png",
+  "alt": "Hugging Face",
+  "oldCat": "ai_tools"
+ },
+ "GitHub Copilot": {
+  "name": "GitHub Copilot",
+  "key": "",
+  "desc": "AI pair programmer in your editor.",
+  "descZh": "编辑器中的 AI 结对编程助手。",
+  "url": "https://github.com/features/copilot",
+  "icon": "assets/images/logos/github-copilot.png",
+  "alt": "GitHub Copilot",
+  "oldCat": "ai_tools"
+ },
+ "Poe": {
+  "name": "Poe",
+  "key": "",
+  "desc": "Chat with multiple AI bots in one place.",
+  "descZh": "在一个平台与多个 AI 机器人对话。",
+  "url": "https://poe.com/",
+  "icon": "assets/images/logos/poe.png",
+  "alt": "Poe",
+  "oldCat": "ai_tools"
+ },
+ "Runway": {
+  "name": "Runway",
+  "key": "",
+  "desc": "AI tools for video generation and editing.",
+  "descZh": "AI 视频生成与编辑工具。",
+  "url": "https://runwayml.com/",
+  "icon": "assets/images/logos/runway.png",
+  "alt": "Runway",
+  "oldCat": "ai_tools"
+ },
+ "Suno": {
+  "name": "Suno",
+  "key": "",
+  "desc": "AI music generation from text.",
+  "descZh": "根据文字生成 AI 音乐。",
+  "url": "https://suno.com/",
+  "icon": "assets/images/logos/suno.png",
+  "alt": "Suno",
+  "oldCat": "ai_tools"
+ },
+ "ElevenLabs": {
+  "name": "ElevenLabs",
+  "key": "",
+  "desc": "Realistic AI text-to-speech.",
+  "descZh": "逼真的 AI 文本转语音。",
+  "url": "https://elevenlabs.io/",
+  "icon": "assets/images/logos/elevenlabs.png",
+  "alt": "ElevenLabs",
+  "oldCat": "ai_tools"
+ },
+ "Stability AI": {
+  "name": "Stability AI",
+  "key": "",
+  "desc": "Open generative AI models.",
+  "descZh": "开源生成式 AI 模型。",
+  "url": "https://stability.ai/",
+  "icon": "assets/images/logos/stability-ai.png",
+  "alt": "Stability AI",
+  "oldCat": "ai_tools"
+ },
+ "ERNIE Bot": {
+  "name": "ERNIE Bot",
+  "key": "site_ernie",
+  "desc": "Large language model by Baidu.",
+  "descZh": "百度推出的大语言模型。",
+  "url": "https://yiyan.baidu.com/",
+  "icon": "assets/images/logos/ernie-bot.png",
+  "alt": "ERNIE Bot",
+  "oldCat": "ai_tools"
+ },
+ "Tongyi Qianwen": {
+  "name": "Tongyi Qianwen",
+  "key": "site_qianwen",
+  "desc": "Large language model by Alibaba.",
+  "descZh": "阿里巴巴推出的大语言模型。",
+  "url": "https://tongyi.aliyun.com/",
+  "icon": "assets/images/logos/tongyi-qianwen.png",
+  "alt": "Tongyi Qianwen",
+  "oldCat": "ai_tools"
+ },
+ "Zhipu Qingyan": {
+  "name": "Zhipu Qingyan",
+  "key": "site_zhipu",
+  "desc": "GLM-based AI assistant by Zhipu.",
+  "descZh": "智谱推出的 GLM 智能助手。",
+  "url": "https://chatglm.cn/",
+  "icon": "assets/images/logos/zhipu-qingyan.png",
+  "alt": "Zhipu Qingyan",
+  "oldCat": "ai_tools"
+ },
+ "Kimi": {
+  "name": "Kimi",
+  "key": "site_kimi",
+  "desc": "Long-context AI assistant by Moonshot.",
+  "descZh": "Moonshot 推出的长文本 AI 助手。",
+  "url": "https://kimi.moonshot.cn/",
+  "icon": "assets/images/logos/kimi.png",
+  "alt": "Kimi",
+  "oldCat": "ai_tools"
+ },
+ "Doubao": {
+  "name": "Doubao",
+  "key": "site_doubao",
+  "desc": "AI assistant by ByteDance.",
+  "descZh": "字节跳动推出的 AI 助手。",
+  "url": "https://www.doubao.com/",
+  "icon": "assets/images/logos/doubao.png",
+  "alt": "Doubao",
+  "oldCat": "ai_tools"
+ },
+ "iFlytek Spark": {
+  "name": "iFlytek Spark",
+  "key": "site_iflytek",
+  "desc": "AI model by iFlytek.",
+  "descZh": "科大讯飞推出的 AI 大模型。",
+  "url": "https://xinghuo.xfyun.cn/",
+  "icon": "assets/images/logos/iflytek-spark.png",
+  "alt": "iFlytek Spark",
+  "oldCat": "ai_tools"
+ },
+ "DeepSeek": {
+  "name": "DeepSeek",
+  "key": "site_deepseek",
+  "desc": "Open high-performance AI models.",
+  "descZh": "开源高性能 AI 大模型。",
+  "url": "https://www.deepseek.com/",
+  "icon": "assets/images/logos/deepseek.png",
+  "alt": "DeepSeek",
+  "oldCat": "ai_tools"
+ },
+ "Tiangong": {
+  "name": "Tiangong",
+  "key": "site_tiangong",
+  "desc": "AI assistant by Kunlun.",
+  "descZh": "昆仑推出的 AI 助手。",
+  "url": "https://tiangong.kunlun.com/",
+  "icon": "assets/images/logos/tiangong.png",
+  "alt": "Tiangong",
+  "oldCat": "ai_tools"
+ },
+ "NCBI": {
+  "name": "NCBI",
+  "key": "",
+  "desc": "National Center for Biotechnology Information.",
+  "descZh": "美国国家生物技术信息中心。",
+  "url": "https://www.ncbi.nlm.nih.gov/",
+  "icon": "assets/images/logos/ncbi.jpg",
+  "alt": "NCBI",
+  "oldCat": "bio_info"
+ },
+ "Bioconda": {
+  "name": "Bioconda",
+  "key": "",
+  "desc": "Bioconda :: Anaconda.org.",
+  "descZh": "Bioconda 生物信息软件包频道。",
+  "url": "https://anaconda.org/bioconda/",
+  "icon": "assets/images/logos/bioconda.jpg",
+  "alt": "Bioconda",
+  "oldCat": "bio_info"
+ },
+ "CPAN": {
+  "name": "CPAN",
+  "key": "",
+  "desc": "Search the CPAN.",
+  "descZh": "CPAN Perl 模块搜索。",
+  "url": "https://metacpan.org/",
+  "icon": "assets/images/logos/cpan.jpg",
+  "alt": "CPAN",
+  "oldCat": "bio_info"
+ },
+ "Gitter Galaxy": {
+  "name": "Gitter Galaxy",
+  "key": "",
+  "desc": "Galaxy Gitter Community.",
+  "descZh": "Galaxy 项目社区聊天平台。",
+  "url": "https://galaxyproject.org/",
+  "icon": "assets/images/logos/gitter.jpg",
+  "alt": "Gitter Galaxy",
+  "oldCat": "bio_info"
+ },
+ "R Project": {
+  "name": "R Project",
+  "key": "",
+  "desc": "https://www.r-project.org",
+  "descZh": "R 语言官方网站。",
+  "url": "https://www.r-project.org/",
+  "icon": "assets/images/logos/r-project.jpg",
+  "alt": "R Project",
+  "oldCat": "bio_info"
+ },
+ "Bioconductor": {
+  "name": "Bioconductor",
+  "key": "",
+  "desc": "http://www.bioconductor.org",
+  "descZh": "Bioconductor 生物信息学软件项目。",
+  "url": "http://www.bioconductor.org/",
+  "icon": "assets/images/logos/bioconductor.jpg",
+  "alt": "Bioconductor",
+  "oldCat": "bio_info"
+ },
+ "阿里云": {
+  "name": "阿里云",
+  "key": "site_aliyun",
+  "desc": "Alibaba Cloud computing platform.",
+  "descZh": "阿里巴巴云计算平台。",
+  "url": "https://www.aliyun.com/",
+  "icon": "assets/images/logos/阿里云.jpg",
+  "alt": "阿里云",
+  "oldCat": "cloud_server"
+ },
+ "腾讯云": {
+  "name": "腾讯云",
+  "key": "site_tencent_cloud",
+  "desc": "Tencent Cloud computing platform.",
+  "descZh": "腾讯云计算平台。",
+  "url": "https://cloud.tencent.com/",
+  "icon": "assets/images/logos/腾讯云.jpg",
+  "alt": "腾讯云",
+  "oldCat": "cloud_server"
+ },
+ "华为云": {
+  "name": "华为云",
+  "key": "site_huawei_cloud",
+  "desc": "Huawei Cloud computing platform.",
+  "descZh": "华为云计算平台。",
+  "url": "https://www.huaweicloud.com/",
+  "icon": "assets/images/logos/华为云.png",
+  "alt": "华为云",
+  "oldCat": "cloud_server"
+ },
+ "云筏科技": {
+  "name": "云筏科技",
+  "key": "site_yunfa_cloud",
+  "desc": "Research cloud platform.",
+  "descZh": "科研云计算平台。",
+  "url": "https://my.cloudraft.cn/",
+  "icon": "assets/images/logos/yunraft.png",
+  "alt": "YunRaft",
+  "oldCat": "cloud_server"
+ },
+ "极云普惠云电脑": {
+  "name": "极云普惠云电脑",
+  "key": "site_jiyun_cloud_pc",
+  "desc": "Cloud PC and cloud gaming software.",
+  "descZh": "云电脑与云游戏软件。",
+  "url": "https://www.ji-cloud.cn/",
+  "icon": "assets/images/logos/极云普惠云电脑.png",
+  "alt": "Jiyun Cloud PC",
+  "oldCat": "cloud_server"
+ },
+ "青椒云": {
+  "name": "青椒云",
+  "key": "site_qingjiao_cloud",
+  "desc": "One-stop cloud desktop service.",
+  "descZh": "一站式云桌面服务。",
+  "url": "https://www.qingjiaocloud.com/",
+  "icon": "assets/images/logos/青椒云.jpg",
+  "alt": "Qingjiao Cloud",
+  "oldCat": "cloud_server"
+ },
+ "AWS": {
+  "name": "AWS",
+  "key": "",
+  "desc": "Leading cloud computing platform by Amazon.",
+  "descZh": "亚马逊领先的云计算平台。",
+  "url": "https://aws.amazon.com/",
+  "icon": "assets/images/logos/aws.png",
+  "alt": "AWS",
+  "oldCat": "cloud_server"
+ },
+ "Google Cloud": {
+  "name": "Google Cloud",
+  "key": "",
+  "desc": "Cloud computing services by Google.",
+  "descZh": "Google 云计算服务。",
+  "url": "https://cloud.google.com/",
+  "icon": "assets/images/logos/google-cloud.png",
+  "alt": "Google Cloud",
+  "oldCat": "cloud_server"
+ },
+ "Microsoft Azure": {
+  "name": "Microsoft Azure",
+  "key": "",
+  "desc": "Cloud computing platform by Microsoft.",
+  "descZh": "微软云计算平台。",
+  "url": "https://azure.microsoft.com/",
+  "icon": "assets/images/logos/microsoft-azure.png",
+  "alt": "Microsoft Azure",
+  "oldCat": "cloud_server"
+ },
+ "DigitalOcean": {
+  "name": "DigitalOcean",
+  "key": "",
+  "desc": "Developer-friendly cloud hosting.",
+  "descZh": "开发者友好的云主机服务。",
+  "url": "https://www.digitalocean.com/",
+  "icon": "assets/images/logos/digitalocean.png",
+  "alt": "DigitalOcean",
+  "oldCat": "cloud_server"
+ },
+ "Vercel": {
+  "name": "Vercel",
+  "key": "",
+  "desc": "Platform for frontend deployment and hosting.",
+  "descZh": "前端部署与托管平台。",
+  "url": "https://vercel.com/",
+  "icon": "assets/images/logos/vercel.png",
+  "alt": "Vercel",
+  "oldCat": "cloud_server"
+ },
+ "有道词典": {
+  "name": "有道词典",
+  "key": "site_youdao_dict",
+  "desc": "Free, instant multilingual translation.",
+  "descZh": "免费即时的多语言翻译。",
+  "url": "https://www.youdao.com/",
+  "icon": "assets/images/logos/有道词典.png",
+  "alt": "Youdao Dictionary",
+  "oldCat": "office_study"
+ },
+ "有道翻译": {
+  "name": "有道翻译",
+  "key": "site_youdao_translate",
+  "desc": "Youdao Translate.",
+  "descZh": "有道在线翻译工具。",
+  "url": "http://fanyi.youdao.com/",
+  "icon": "assets/images/logos/有道词典.png",
+  "alt": "Youdao Translate",
+  "oldCat": "office_study"
+ },
+ "谷歌翻译": {
+  "name": "谷歌翻译",
+  "key": "site_google_translate",
+  "desc": "Google Translate.",
+  "descZh": "Google 在线翻译。",
+  "url": "https://translate.google.cn/",
+  "icon": "assets/images/logos/谷歌翻译.jpg",
+  "alt": "Google Translate",
+  "oldCat": "office_study"
+ },
+ "Text2Voice": {
+  "name": "Text2Voice",
+  "key": "",
+  "desc": "Online text-to-speech.",
+  "descZh": "在线文字转语音。",
+  "url": "https://text2voice.cc/",
+  "icon": "assets/images/logos/ProcessOn.png",
+  "alt": "text2voice",
+  "oldCat": "office_study"
+ },
+ "Notion": {
+  "name": "Notion",
+  "key": "",
+  "desc": "All-in-one workspace for notes, docs and projects.",
+  "descZh": "笔记、文档与项目一体化工作空间。",
+  "url": "https://www.notion.so/",
+  "icon": "assets/images/logos/notion.png",
+  "alt": "Notion",
+  "oldCat": "office_study"
+ },
+ "Coursera": {
+  "name": "Coursera",
+  "key": "",
+  "desc": "Online courses from top universities.",
+  "descZh": "来自顶尖大学的在线课程。",
+  "url": "https://www.coursera.org/",
+  "icon": "assets/images/logos/coursera.png",
+  "alt": "Coursera",
+  "oldCat": "office_study"
+ },
+ "Duolingo": {
+  "name": "Duolingo",
+  "key": "",
+  "desc": "Free language learning platform.",
+  "descZh": "免费的语言学习平台。",
+  "url": "https://www.duolingo.com/",
+  "icon": "assets/images/logos/duolingo.png",
+  "alt": "Duolingo",
+  "oldCat": "office_study"
+ },
+ "Grammarly": {
+  "name": "Grammarly",
+  "key": "",
+  "desc": "AI-powered writing assistant.",
+  "descZh": "AI 驱动的英文写作助手。",
+  "url": "https://www.grammarly.com/",
+  "icon": "assets/images/logos/grammarly.png",
+  "alt": "Grammarly",
+  "oldCat": "office_study"
+ },
+ "腾讯视频": {
+  "name": "腾讯视频",
+  "key": "site_tencent_video",
+  "desc": "Tencent Video, massive video library online.",
+  "descZh": "腾讯视频，海量影视在线观看。",
+  "url": "http://v.qq.com/",
+  "icon": "assets/images/logos/腾讯视频.png",
+  "alt": "Tencent Video",
+  "oldCat": "video_audio"
+ },
+ "优酷": {
+  "name": "优酷",
+  "key": "site_youku",
+  "desc": "Youku Video, popular movies and shows.",
+  "descZh": "优酷视频，热门电影与剧集。",
+  "url": "http://www.youku.com/",
+  "icon": "assets/images/logos/优酷.png",
+  "alt": "Youku",
+  "oldCat": "video_audio"
+ },
+ "爱奇艺": {
+  "name": "爱奇艺",
+  "key": "site_iqiyi",
+  "desc": "iQIYI, online video platform.",
+  "descZh": "爱奇艺在线视频平台。",
+  "url": "https://www.iqiyi.com/",
+  "icon": "assets/images/logos/爱奇艺.png",
+  "alt": "iQIYI",
+  "oldCat": "video_audio"
+ },
+ "QQ 音乐": {
+  "name": "QQ 音乐",
+  "key": "site_qq_music",
+  "desc": "QQ Music, listen to what you want.",
+  "descZh": "QQ 音乐，畅听喜欢的音乐。",
+  "url": "https://y.qq.com/",
+  "icon": "assets/images/logos/QQ音乐.jpg",
+  "alt": "QQ Music",
+  "oldCat": "video_audio"
+ },
+ "网易云音乐": {
+  "name": "网易云音乐",
+  "key": "site_netease_music",
+  "desc": "NetEase Cloud Music community.",
+  "descZh": "网易云音乐社区。",
+  "url": "https://music.163.com/",
+  "icon": "assets/images/logos/网易云音乐.jpg",
+  "alt": "NetEase Cloud Music",
+  "oldCat": "video_audio"
+ },
+ "电影天堂（DYTT8）": {
+  "name": "电影天堂（DYTT8）",
+  "key": "site_dytt8",
+  "desc": "DYTT8, HD movie downloads.",
+  "descZh": "电影天堂，高清电影下载。",
+  "url": "https://www.dy2018.com/",
+  "icon": "assets/images/logos/电影天堂.png",
+  "alt": "电影天堂（DYTT8）",
+  "oldCat": "video_audio"
+ },
+ "电影天堂（DYGOD）": {
+  "name": "电影天堂（DYGOD）",
+  "key": "site_dygod",
+  "desc": "DYGOD, HD movie downloads.",
+  "descZh": "电影天堂，高清电影下载。",
+  "url": "https://www.dy2018.com/",
+  "icon": "assets/images/logos/电影天堂.png",
+  "alt": "电影天堂（DYGOD）",
+  "oldCat": "video_audio"
+ },
+ "YouTube": {
+  "name": "YouTube",
+  "key": "",
+  "desc": "The world's largest video sharing platform.",
+  "descZh": "全球最大的视频分享平台。",
+  "url": "https://www.youtube.com/",
+  "icon": "assets/images/logos/youtube.png",
+  "alt": "YouTube",
+  "oldCat": "video_audio"
+ },
+ "Netflix": {
+  "name": "Netflix",
+  "key": "",
+  "desc": "Streaming service for movies and TV shows.",
+  "descZh": "电影与剧集流媒体服务。",
+  "url": "https://www.netflix.com/",
+  "icon": "assets/images/logos/netflix.png",
+  "alt": "Netflix",
+  "oldCat": "video_audio"
+ },
+ "Spotify": {
+  "name": "Spotify",
+  "key": "",
+  "desc": "Music streaming with millions of songs.",
+  "descZh": "收录数百万首歌曲的音乐流媒体。",
+  "url": "https://www.spotify.com/",
+  "icon": "assets/images/logos/spotify.png",
+  "alt": "Spotify",
+  "oldCat": "video_audio"
+ },
+ "Twitch": {
+  "name": "Twitch",
+  "key": "",
+  "desc": "Live streaming platform for gamers.",
+  "descZh": "面向游戏玩家的直播平台。",
+  "url": "https://www.twitch.tv/",
+  "icon": "assets/images/logos/twitch.png",
+  "alt": "Twitch",
+  "oldCat": "video_audio"
+ },
+ "Vimeo": {
+  "name": "Vimeo",
+  "key": "",
+  "desc": "High-quality video hosting and sharing.",
+  "descZh": "高质量视频托管与分享平台。",
+  "url": "https://vimeo.com/",
+  "icon": "assets/images/logos/vimeo.png",
+  "alt": "Vimeo",
+  "oldCat": "video_audio"
+ },
+ "百度贴吧": {
+  "name": "百度贴吧",
+  "key": "site_baidu_tieba",
+  "desc": "Baidu Tieba, the largest Chinese forum.",
+  "descZh": "百度贴吧，国内最大的中文论坛。",
+  "url": "https://tieba.baidu.com/",
+  "icon": "assets/images/logos/百度贴吧.jpg",
+  "alt": "Baidu Tieba",
+  "oldCat": "gaming"
+ },
+ "Steam": {
+  "name": "Steam",
+  "key": "site_bf_tw",
+  "desc": "Steam gaming platform.",
+  "descZh": "Steam 游戏平台。",
+  "url": "https://store.steampowered.com/",
+  "icon": "assets/images/logos/steam.png",
+  "alt": "steam",
+  "oldCat": "gaming"
+ },
+ "Epic Games": {
+  "name": "Epic Games",
+  "key": "",
+  "desc": "Game developer and digital games store.",
+  "descZh": "游戏开发商与数字游戏商城。",
+  "url": "https://www.epicgames.com/",
+  "icon": "assets/images/logos/epic-games.png",
+  "alt": "Epic Games",
+  "oldCat": "gaming"
+ },
+ "GOG": {
+  "name": "GOG",
+  "key": "",
+  "desc": "DRM-free digital game store.",
+  "descZh": "无 DRM 的数字游戏商店。",
+  "url": "https://www.gog.com/",
+  "icon": "assets/images/logos/gog.png",
+  "alt": "GOG",
+  "oldCat": "gaming"
+ },
+ "itch.io": {
+  "name": "itch.io",
+  "key": "",
+  "desc": "Indie game marketplace and hosting.",
+  "descZh": "独立游戏交易与托管平台。",
+  "url": "https://itch.io/",
+  "icon": "assets/images/logos/itch-io.png",
+  "alt": "itch.io",
+  "oldCat": "gaming"
+ },
+ "Roblox": {
+  "name": "Roblox",
+  "key": "",
+  "desc": "Online game creation and play platform.",
+  "descZh": "在线游戏创作与游玩平台。",
+  "url": "https://www.roblox.com/",
+  "icon": "assets/images/logos/roblox.png",
+  "alt": "Roblox",
+  "oldCat": "gaming"
+ },
+ "百度网盘": {
+  "name": "百度网盘",
+  "key": "site_baidu_netdisk",
+  "desc": "https://pan.baidu.com/.",
+  "descZh": "百度网盘云存储服务。",
+  "url": "http://pan.baidu.com/",
+  "icon": "assets/images/logos/百度网盘.jpg",
+  "alt": "Baidu Netdisk",
+  "oldCat": "cloud_drive"
+ },
+ "阿里云盘": {
+  "name": "阿里云盘",
+  "key": "site_aliyun_drive",
+  "desc": "Aliyun Drive, your digital world.",
+  "descZh": "阿里云盘，你的数字世界。",
+  "url": "https://www.aliyundrive.com/",
+  "icon": "assets/images/logos/阿里云盘.png",
+  "alt": "Aliyun Drive",
+  "oldCat": "cloud_drive"
+ },
+ "天翼云盘": {
+  "name": "天翼云盘",
+  "key": "site_tianyi_drive",
+  "desc": "Tianyi Cloud Drive, secure storage.",
+  "descZh": "天翼云盘，安全云存储。",
+  "url": "https://cloud.189.cn/",
+  "icon": "assets/images/logos/天翼云盘.jpg",
+  "alt": "Tianyi Cloud",
+  "oldCat": "cloud_drive"
+ },
+ "坚果云": {
+  "name": "坚果云",
+  "key": "site_jianguoyun",
+  "desc": "Jianguoyun, convenient cloud sync.",
+  "descZh": "坚果云，便捷的云端同步。",
+  "url": "https://www.jianguoyun.com/",
+  "icon": "assets/images/logos/坚果云.png",
+  "alt": "Jianguoyun",
+  "oldCat": "cloud_drive"
+ },
+ "Iconfinder": {
+  "name": "Iconfinder",
+  "key": "",
+  "desc": "2,100,000+ free and premium vector icons.",
+  "descZh": "210 万+ 免费与付费矢量图标。",
+  "url": "https://www.iconfinder.com",
+  "icon": "assets/images/logos/Iconfinder.png",
+  "alt": "Iconfinder",
+  "oldCat": "icon_assets"
+ },
+ "iconfont": {
+  "name": "iconfont",
+  "key": "",
+  "desc": "Alibaba vector icon library.",
+  "descZh": "阿里巴巴矢量图标库。",
+  "url": "http://www.iconfont.cn/",
+  "icon": "assets/images/logos/iconfont.png",
+  "alt": "iconfont",
+  "oldCat": "icon_assets"
+ },
+ "iconmonstr": {
+  "name": "iconmonstr",
+  "key": "",
+  "desc": "Free simple icons for your next project.",
+  "descZh": "为项目提供的免费简洁图标。",
+  "url": "https://iconmonstr.com/",
+  "icon": "assets/images/logos/iconmonstr.png",
+  "alt": "iconmonstr",
+  "oldCat": "icon_assets"
+ },
+ "Icon Archive": {
+  "name": "Icon Archive",
+  "key": "",
+  "desc": "Search 590,912 free icons.",
+  "descZh": "搜索 590,912 个免费图标。",
+  "url": "http://www.iconarchive.com/",
+  "icon": "assets/images/logos/iconarchive.png",
+  "alt": "Icon Archive",
+  "oldCat": "icon_assets"
+ },
+ "FindIcons": {
+  "name": "FindIcons",
+  "key": "",
+  "desc": "Search through 300,000 free icons.",
+  "descZh": "搜索 30 万个免费图标。",
+  "url": "https://www.iconfinder.com/",
+  "icon": "assets/images/logos/FindIcons.png",
+  "alt": "FindIcons",
+  "oldCat": "icon_assets"
+ },
+ "IcoMoonApp": {
+  "name": "IcoMoonApp",
+  "key": "",
+  "desc": "Icon Font, SVG, PDF &amp; PNG Generator.",
+  "descZh": "图标字体、SVG、PDF 与 PNG 生成器。",
+  "url": "https://icomoon.io/app/",
+  "icon": "assets/images/logos/IcoMoonApp.png",
+  "alt": "IcoMoonApp",
+  "oldCat": "icon_assets"
+ },
+ "easyicon": {
+  "name": "easyicon",
+  "key": "",
+  "desc": "PNG, ICO, ICNS icon search and download.",
+  "descZh": "PNG、ICO、ICNS 图标搜索与下载。",
+  "url": "https://www.iconfont.cn/",
+  "icon": "assets/images/logos/easyicon.png",
+  "alt": "easyicon",
+  "oldCat": "icon_assets"
+ },
+ "flaticon": {
+  "name": "flaticon",
+  "key": "",
+  "desc": "634,000+ Free vector icons in SVG, PSD, PNG, EPS format or as ICON FONT.",
+  "descZh": "63.4 万+ 免费矢量图标，支持 SVG、PSD、PNG、EPS 或图标字体。",
+  "url": "https://www.flaticon.com/",
+  "icon": "assets/images/logos/flaticon.png",
+  "alt": "flaticon",
+  "oldCat": "icon_assets"
+ },
+ "UICloud": {
+  "name": "UICloud",
+  "key": "",
+  "desc": "The largest user interface design database in the world.",
+  "descZh": "全球最大的用户界面设计数据库。",
+  "url": "http://ui-cloud.com/",
+  "icon": "assets/images/logos/UICloud.png",
+  "alt": "UICloud",
+  "oldCat": "icon_assets"
+ },
+ "Material icons": {
+  "name": "Material icons",
+  "key": "",
+  "desc": "Access over 900 material system icons, available in a variety of sizes and densities, and as a web font.",
+  "descZh": "900+ 材质系统图标，提供多种尺寸与密度以及 Web 字体。",
+  "url": "https://material.io/icons/",
+  "icon": "assets/images/logos/Materialicons.png",
+  "alt": "Material icons",
+  "oldCat": "icon_assets"
+ },
+ "Font Awesome Icon": {
+  "name": "Font Awesome Icon",
+  "key": "",
+  "desc": "The complete set of 675 icons in Font Awesome.",
+  "descZh": "Font Awesome 完整 675 个图标集合。",
+  "url": "https://fontawesome.com/icons/",
+  "icon": "assets/images/logos/fontawesomeicon.png",
+  "alt": "Font Awesome Icon",
+  "oldCat": "icon_assets"
+ },
+ "ion icons": {
+  "name": "ion icons",
+  "key": "",
+  "desc": "The premium icon font for Ionic Framework.",
+  "descZh": "Ionic Framework 的优质图标字体。",
+  "url": "http://ionicons.com/",
+  "icon": "assets/images/logos/ionicons.png",
+  "alt": "ion icons",
+  "oldCat": "icon_assets"
+ },
+ "Simpleline Icons": {
+  "name": "Simpleline Icons",
+  "key": "",
+  "desc": "Simple line Icons pack.",
+  "descZh": "简洁线条图标合集。",
+  "url": "https://ionic.io/ionicons",
+  "icon": "assets/images/logos/simplelineicons.png",
+  "alt": "Simpleline Icons",
+  "oldCat": "icon_assets"
+ },
+ "Iconsfeed": {
+  "name": "Iconsfeed",
+  "key": "",
+  "desc": "iOS icons gallery.",
+  "descZh": "iOS 图标画廊。",
+  "url": "http://www.iconsfeed.com/",
+  "icon": "assets/images/logos/iconsfeed.png",
+  "alt": "Iconsfeed",
+  "oldCat": "icon_design"
+ },
+ "iOS Icon Gallery": {
+  "name": "iOS Icon Gallery",
+  "key": "",
+  "desc": "Showcasing beautiful icon designs from the iOS App Store.",
+  "descZh": "展示 App Store 中精美的 iOS 图标设计。",
+  "url": "http://iosicongallery.com/",
+  "icon": "assets/images/logos/iosicongallery.png",
+  "alt": "iOS Icon Gallery",
+  "oldCat": "icon_design"
+ },
+ "World Vector Logo": {
+  "name": "World Vector Logo",
+  "key": "",
+  "desc": "Brand logos free to download.",
+  "descZh": "免费下载品牌 Logo。",
+  "url": "https://worldvectorlogo.com/",
+  "icon": "assets/images/logos/worldvectorlogo.png",
+  "alt": "World Vector Logo",
+  "oldCat": "icon_design"
+ },
+ "Instant Logo Search": {
+  "name": "Instant Logo Search",
+  "key": "",
+  "desc": "Search & download thousands of logos instantly.",
+  "descZh": "即时搜索并下载海量 Logo。",
+  "url": "https://logodownload.org/",
+  "icon": "assets/images/logos/InstantLogoSearch.png",
+  "alt": "Instant Logo Search",
+  "oldCat": "icon_design"
+ },
+ "freepik": {
+  "name": "freepik",
+  "key": "",
+  "desc": "More than a million free vectors, PSD, photos and free icons.",
+  "descZh": "百万级免费矢量图、PSD、照片与图标。",
+  "url": "https://www.freepik.com/",
+  "icon": "assets/images/logos/freepik.png",
+  "alt": "freepik",
+  "oldCat": "graphic_assets"
+ },
+ "wallhalla": {
+  "name": "wallhalla",
+  "key": "",
+  "desc": "Find awesome high quality wallpapers for desktop and mobile in one place.",
+  "descZh": "汇聚桌面与移动端高清壁纸。",
+  "url": "https://wallhalla.com/",
+  "icon": "assets/images/logos/wallhalla.png",
+  "alt": "wallhalla",
+  "oldCat": "graphic_assets"
+ },
+ "365PSD": {
+  "name": "365PSD",
+  "key": "",
+  "desc": "Free PSD &amp; Graphics, Illustrations.",
+  "descZh": "免费 PSD 与图形、插画素材。",
+  "url": "https://www.freepik.com/free-psd",
+  "icon": "assets/images/logos/365PSD.png",
+  "alt": "365PSD",
+  "oldCat": "graphic_assets"
+ },
+ "Dribbble": {
+  "name": "Dribbble",
+  "key": "",
+  "desc": "Dribbble - Design inspiration and resources.",
+  "descZh": "Dribbble 设计灵感与资源。",
+  "url": "https://dribbble.com/",
+  "icon": "assets/images/logos/Medialoot.png",
+  "alt": "Dribbble",
+  "oldCat": "graphic_assets"
+ },
+ "千图网": {
+  "name": "千图网",
+  "key": "site_58pic",
+  "desc": "Free design resources downloads.",
+  "descZh": "免费设计资源下载。",
+  "url": "http://www.58pic.com/",
+  "icon": "assets/images/logos/qiantu.png",
+  "alt": "58pic",
+  "oldCat": "graphic_assets"
+ },
+ "千库网": {
+  "name": "千库网",
+  "key": "site_58ku",
+  "desc": "Free PNG background image downloads.",
+  "descZh": "免费 PNG 背景图下载。",
+  "url": "http://588ku.com/",
+  "icon": "assets/images/logos/qianku.png",
+  "alt": "58ku",
+  "oldCat": "graphic_assets"
+ },
+ "我图网": {
+  "name": "我图网",
+  "key": "site_wotu",
+  "desc": "Stock photos and design templates marketplace.",
+  "descZh": "正版图片与设计模板交易平台。",
+  "url": "http://www.ooopic.com/",
+  "icon": "assets/images/logos/wotu.png",
+  "alt": "Oopic",
+  "oldCat": "graphic_assets"
+ },
+ "90 设计": {
+  "name": "90 设计",
+  "key": "site_90design",
+  "desc": "E-commerce design resources for Taobao.",
+  "descZh": "面向淘宝的电商设计资源。",
+  "url": "http://90sheji.com/",
+  "icon": "assets/images/logos/90sheji.png",
+  "alt": "90 Design",
+  "oldCat": "graphic_assets"
+ },
+ "昵图网": {
+  "name": "昵图网",
+  "key": "site_nipic",
+  "desc": "Original creative assets sharing platform.",
+  "descZh": "原创创意素材分享平台。",
+  "url": "http://www.nipic.com/",
+  "icon": "assets/images/logos/nipic.png",
+  "alt": "Nipic",
+  "oldCat": "graphic_assets"
+ },
+ "懒人图库": {
+  "name": "懒人图库",
+  "key": "site_lanren",
+  "desc": "Web design resources downloads.",
+  "descZh": "网页设计资源下载。",
+  "url": "http://www.lanrentuku.com/",
+  "icon": "assets/images/logos/lanrentuku.png",
+  "alt": "Lanrentuku",
+  "oldCat": "graphic_assets"
+ },
+ "素材搜索": {
+  "name": "素材搜索",
+  "key": "site_material_search",
+  "desc": "Design asset search aggregator.",
+  "descZh": "设计素材搜索聚合。",
+  "url": "https://www.iconfont.cn/search/",
+  "icon": "assets/images/logos/sousucai.png",
+  "alt": "Sucaisou",
+  "oldCat": "graphic_assets"
+ },
+ "PS 饭团网": {
+  "name": "PS 饭团网",
+  "key": "site_ps_fantuan",
+  "desc": "Unique design assets to stand out.",
+  "descZh": "独特设计素材，让作品更出彩。",
+  "url": "http://www.sccnn.com/",
+  "icon": "assets/images/logos/psefan.png",
+  "alt": "PS Fantuan",
+  "oldCat": "graphic_assets"
+ },
+ "素材中国": {
+  "name": "素材中国",
+  "key": "site_scchina",
+  "desc": "Free design resources sharing platform.",
+  "descZh": "免费设计资源共享平台。",
+  "url": "http://www.sccnn.com/",
+  "icon": "assets/images/logos/sccnn.png",
+  "alt": "Sucaicn",
+  "oldCat": "graphic_assets"
+ },
+ "Google Font": {
+  "name": "Google Font",
+  "key": "",
+  "desc": "Making the web more beautiful, fast, and open through great typography.",
+  "descZh": "通过优秀字体让网页更美观、快速与开放。",
+  "url": "https://fonts.google.com/",
+  "icon": "assets/images/logos/googlefont.png",
+  "alt": "Google Font",
+  "oldCat": "font_resources"
+ },
+ "Typekit": {
+  "name": "Typekit",
+  "key": "",
+  "desc": "Quality fonts from the world’s best foundries.",
+  "descZh": "来自世界顶级字库的优质字体。",
+  "url": "https://typekit.com/",
+  "icon": "assets/images/logos/typekit.png",
+  "alt": "Typekit",
+  "oldCat": "font_resources"
+ },
+ "方正字库": {
+  "name": "方正字库",
+  "key": "site_foundertype",
+  "desc": "Foundertype, professional Chinese fonts.",
+  "descZh": "方正字库，专业中文字体。",
+  "url": "http://www.foundertype.com/",
+  "icon": "assets/images/logos/Fondertype.png",
+  "alt": "Foundertype",
+  "oldCat": "font_resources"
+ },
+ "字体传奇网": {
+  "name": "字体传奇网",
+  "key": "site_font_legend",
+  "desc": "China's first font designer community.",
+  "descZh": "中国首个字体设计师社区。",
+  "url": "http://ziticq.com/",
+  "icon": "assets/images/logos/ziticq.png",
+  "alt": "Font Legend",
+  "oldCat": "font_resources"
+ },
+ "私藏字体": {
+  "name": "私藏字体",
+  "key": "site_private_fonts",
+  "desc": "Quality fonts free download site.",
+  "descZh": "优质字体免费下载站。",
+  "url": "http://sicangziti.com/",
+  "icon": "assets/images/logos/sicangziti.png",
+  "alt": "Sicang Fonts",
+  "oldCat": "font_resources"
+ },
+ "Fontsquirrel": {
+  "name": "Fontsquirrel",
+  "key": "",
+  "desc": "FREE fonts for graphic designers.",
+  "descZh": "为平面设计师提供的免费字体。",
+  "url": "https://www.fontsquirrel.com/",
+  "icon": "assets/images/logos/fontsquirrel.png",
+  "alt": "Fontsquirrel",
+  "oldCat": "font_resources"
+ },
+ "Urban Fonts": {
+  "name": "Urban Fonts",
+  "key": "",
+  "desc": "Download Free Fonts and Free Dingbats.",
+  "descZh": "免费字体与免费花饰字体下载。",
+  "url": "https://www.fontsquirrel.com/",
+  "icon": "assets/images/logos/UrbanFonts.png",
+  "alt": "Urban Fonts",
+  "oldCat": "font_resources"
+ },
+ "Lost Type": {
+  "name": "Lost Type",
+  "key": "",
+  "desc": "Lost Type is a Collaborative Digital Type Foundry.",
+  "descZh": "Lost Type 协作数字字库。",
+  "url": "http://www.losttype.com/",
+  "icon": "assets/images/logos/losttype.png",
+  "alt": "Lost Type",
+  "oldCat": "font_resources"
+ },
+ "FONTS2U": {
+  "name": "FONTS2U",
+  "key": "",
+  "desc": "Download free fonts for Windows and Macintosh.",
+  "descZh": "为 Windows 与 Mac 下载免费字体。",
+  "url": "https://fonts2u.com/",
+  "icon": "assets/images/logos/fonts2u.png",
+  "alt": "FONTS2U",
+  "oldCat": "font_resources"
+ },
+ "Fontex": {
+  "name": "Fontex",
+  "key": "",
+  "desc": "Free Fonts to Download + Premium Typefaces.",
+  "descZh": "免费字体下载与优质字体。",
+  "url": "https://www.dafont.com/",
+  "icon": "assets/images/logos/fontex.png",
+  "alt": "Fontex",
+  "oldCat": "font_resources"
+ },
+ "FontM": {
+  "name": "FontM",
+  "key": "",
+  "desc": "Free Fonts",
+  "descZh": "免费字体。",
+  "url": "http://fontm.com/",
+  "icon": "assets/images/logos/FontM.png",
+  "alt": "FontM",
+  "oldCat": "font_resources"
+ },
+ "My Fonts": {
+  "name": "My Fonts",
+  "key": "",
+  "desc": "Fonts for Print, Products & Screens.",
+  "descZh": "面向印刷、产品与屏幕的字体。",
+  "url": "http://www.myfonts.com/",
+  "icon": "assets/images/logos/MyFonts.png",
+  "alt": "My Fonts",
+  "oldCat": "font_resources"
+ },
+ "Da Font": {
+  "name": "Da Font",
+  "key": "",
+  "desc": "Archive of freely downloadable fonts.",
+  "descZh": "免费可下载字体存档。",
+  "url": "https://www.dafont.com/",
+  "icon": "assets/images/logos/dafont.png",
+  "alt": "Da Font",
+  "oldCat": "font_resources"
+ },
+ "OnlineWebFonts": {
+  "name": "OnlineWebFonts",
+  "key": "",
+  "desc": "WEB Free Fonts for Windows and Mac / Font free Download.",
+  "descZh": "Windows/Mac 网页免费字体下载。",
+  "url": "https://www.fontsquirrel.com/",
+  "icon": "assets/images/logos/OnlineWebFonts.png",
+  "alt": "OnlineWebFonts",
+  "oldCat": "font_resources"
+ },
+ "Abstract Fonts": {
+  "name": "Abstract Fonts",
+  "key": "",
+  "desc": "Abstract Fonts (13,866 free fonts).",
+  "descZh": "Abstract Fonts，收录 13,866 款免费字体。",
+  "url": "http://www.abstractfonts.com/",
+  "icon": "assets/images/logos/abstractfonts.png",
+  "alt": "Abstract Fonts",
+  "oldCat": "font_resources"
+ },
+ "OfficePLUS": {
+  "name": "OfficePLUS",
+  "key": "",
+  "desc": "Microsoft Office official online templates.",
+  "descZh": "微软 Office 官方在线模板。",
+  "url": "https://templates.office.com/",
+  "icon": "assets/images/logos/officeplus.png",
+  "alt": "OfficePLUS",
+  "oldCat": "ppt_resources"
+ },
+ "优品PPT": {
+  "name": "优品PPT",
+  "key": "site_youpin_ppt",
+  "desc": "High-quality PPT templates, charts and backgrounds.",
+  "descZh": "高质量 PPT 模板、图表与背景。",
+  "url": "http://www.ypppt.com/",
+  "icon": "assets/images/logos/ypppt.png",
+  "alt": "Youpin PPT",
+  "oldCat": "ppt_resources"
+ },
+ "PPT+": {
+  "name": "PPT+",
+  "key": "",
+  "desc": "1PPT - Free PPT templates.",
+  "descZh": "1PPT 免费 PPT 模板。",
+  "url": "https://www.1ppt.com/",
+  "icon": "assets/images/logos/pptplus.png",
+  "alt": "1PPT",
+  "oldCat": "ppt_resources"
+ },
+ "PPTMind": {
+  "name": "PPTMind",
+  "key": "",
+  "desc": "Premium PPT and Keynote templates marketplace.",
+  "descZh": "优质 PPT 与 Keynote 模板交易平台。",
+  "url": "https://www.ypppt.com/",
+  "icon": "assets/images/logos/pptmind.png",
+  "alt": "PPTMind",
+  "oldCat": "ppt_resources"
+ },
+ "tretars": {
+  "name": "tretars",
+  "key": "",
+  "desc": "The best free Mockups from the Web.",
+  "descZh": "网上优质免费 Mockup 模型。",
+  "url": "http://www.tretars.com/ppt-templates",
+  "icon": "assets/images/logos/tretars.png",
+  "alt": "Tretars",
+  "oldCat": "ppt_resources"
+ },
+ "5百丁": {
+  "name": "5百丁",
+  "key": "site_500d",
+  "desc": "China's leading PPT template sharing platform.",
+  "descZh": "国内领先的 PPT 模板分享平台。",
+  "url": "http://ppt.500d.me/",
+  "icon": "assets/images/logos/500d.png",
+  "alt": "500d",
+  "oldCat": "ppt_resources"
+ },
+ "photoshop": {
+  "name": "photoshop",
+  "key": "",
+  "desc": "Photoshop - no explanation needed",
+  "descZh": "Photoshop——无需介绍。",
+  "url": "https://www.adobe.com/cn/products/photoshop.html",
+  "icon": "assets/images/logos/photoshop.png",
+  "alt": "photoshop",
+  "oldCat": "graphic_creative"
+ },
+ "Affinity Designer": {
+  "name": "Affinity Designer",
+  "key": "",
+  "desc": "Professional creative software",
+  "descZh": "专业创意设计软件。",
+  "url": "https://affinity.serif.com/",
+  "icon": "assets/images/logos/AffinityDesigner.png",
+  "alt": "Affinity Designer",
+  "oldCat": "graphic_creative"
+ },
+ "Illustrator": {
+  "name": "Illustrator",
+  "key": "",
+  "desc": "Vector graphics and illustrations.",
+  "descZh": "矢量图形与插画设计。",
+  "url": "https://www.adobe.com/cn/products/illustrator/",
+  "icon": "assets/images/logos/Illustrator.png",
+  "alt": "Illustrator",
+  "oldCat": "graphic_creative"
+ },
+ "indesign": {
+  "name": "indesign",
+  "key": "",
+  "desc": "Page design, layout and publishing.",
+  "descZh": "页面设计、排版与出版。",
+  "url": "http://www.adobe.com/cn/products/indesign.html",
+  "icon": "assets/images/logos/INDESIGN .png",
+  "alt": "indesign",
+  "oldCat": "graphic_creative"
+ },
+ "Cinema 4D": {
+  "name": "Cinema 4D",
+  "key": "",
+  "desc": "Cinema 4D is the perfect package for all 3D artists who want to achieve breathtaking results fast and hassle-free.",
+  "descZh": "三维建模、动画与渲染，适合追求高效惊艳效果的 3D 艺术家。",
+  "url": "https://www.maxon.net/en/cinema-4d",
+  "icon": "assets/images/logos/cinema4d.png",
+  "alt": "Cinema 4D",
+  "oldCat": "graphic_creative"
+ },
+ "3ds Max": {
+  "name": "3ds Max",
+  "key": "",
+  "desc": "3D modeling, animation, and rendering software",
+  "descZh": "三维建模、动画与渲染软件。",
+  "url": "https://www.autodesk.com/products/3ds-max/overview",
+  "icon": "assets/images/logos/3dsmax.png",
+  "alt": "3ds Max",
+  "oldCat": "graphic_creative"
+ },
+ "Blender": {
+  "name": "Blender",
+  "key": "",
+  "desc": "Blender is the free and open source 3D creation suite.",
+  "descZh": "Blender 免费开源的 3D 创作套件。",
+  "url": "https://www.blender.org/",
+  "icon": "assets/images/logos/blender.png",
+  "alt": "Blender",
+  "oldCat": "graphic_creative"
+ },
+ "Sketch": {
+  "name": "Sketch",
+  "key": "",
+  "desc": "The digital design toolkit",
+  "descZh": "数字设计工具包。",
+  "url": "https://sketchapp.com/",
+  "icon": "assets/images/logos/sketchapp.png",
+  "alt": "Sketch",
+  "oldCat": "ui_design"
+ },
+ "Adobe XD": {
+  "name": "Adobe XD",
+  "key": "",
+  "desc": "Introducing Adobe XD. Design. Prototype. Experience.",
+  "descZh": "Adobe XD，设计、原型与体验。",
+  "url": "http://www.adobe.com/products/xd.html",
+  "icon": "assets/images/logos/ADOBEXDCC.png",
+  "alt": "Adobe XD",
+  "oldCat": "ui_design"
+ },
+ "invisionapp": {
+  "name": "invisionapp",
+  "key": "",
+  "desc": "Powerful design prototyping tools",
+  "descZh": "强大的设计原型工具。",
+  "url": "https://www.invisionapp.com/",
+  "icon": "assets/images/logos/invisionapp.png",
+  "alt": "invisionapp",
+  "oldCat": "ui_design"
+ },
+ "marvelapp": {
+  "name": "marvelapp",
+  "key": "",
+  "desc": "Simple design, prototyping and collaboration",
+  "descZh": "简洁的设计、原型与协作工具。",
+  "url": "https://marvelapp.com/",
+  "icon": "assets/images/logos/marvelapp.png",
+  "alt": "marvelapp",
+  "oldCat": "ui_design"
+ },
+ "Muse CC": {
+  "name": "Muse CC",
+  "key": "",
+  "desc": "Website design without coding.",
+  "descZh": "无需编程即可设计网站。",
+  "url": "https://creative.adobe.com/zh-cn/products/download/muse",
+  "icon": "assets/images/logos/MuseCC.png",
+  "alt": "Muse CC",
+  "oldCat": "ui_design"
+ },
+ "figma": {
+  "name": "figma",
+  "key": "",
+  "desc": "Design, prototype, and gather feedback all in one place with Figma.",
+  "descZh": "集设计、原型与反馈于一体的协作工具。",
+  "url": "https://www.figma.com/",
+  "icon": "assets/images/logos/figma.png",
+  "alt": "figma",
+  "oldCat": "ui_design"
+ },
+ "khroma": {
+  "name": "khroma",
+  "key": "",
+  "desc": "Khroma is the fastest way to discover, search, and save color combos you'll want to use.",
+  "descZh": "发现、搜索并保存配色方案的最快方式。",
+  "url": "http://khroma.co/generator/",
+  "icon": "assets/images/logos/khroma.png",
+  "alt": "khroma",
+  "oldCat": "online_color"
+ },
+ "uigradients": {
+  "name": "uigradients",
+  "key": "",
+  "desc": "Beautiful colored gradients.",
+  "descZh": "精美的彩色渐变。",
+  "url": "https://uigradients.com",
+  "icon": "assets/images/logos/uigradients.png",
+  "alt": "uigradients",
+  "oldCat": "online_color"
+ },
+ "gradients": {
+  "name": "gradients",
+  "key": "",
+  "desc": "Curated gradients for designers and developers.",
+  "descZh": "为设计师与开发者精选的渐变色。",
+  "url": "http://gradients.io/",
+  "icon": "assets/images/logos/gradients.png",
+  "alt": "gradients",
+  "oldCat": "online_color"
+ },
+ "Coolest": {
+  "name": "Coolest",
+  "key": "",
+  "desc": "Coolest handpicked Gradient Hues for your next super ⚡ amazing stuff.",
+  "descZh": "精选渐变色调，让作品更出色。",
+  "url": "https://uigradients.com/",
+  "icon": "assets/images/logos/Coolest.png",
+  "alt": "Coolest",
+  "oldCat": "online_color"
+ },
+ "webgradients": {
+  "name": "webgradients",
+  "key": "",
+  "desc": "WebGradients is a free collection of 180 linear gradients that you can use as content backdrops in any part of your website.",
+  "descZh": "免费收录 180 种线性渐变，可用于网站各类背景。",
+  "url": "https://webgradients.com/",
+  "icon": "assets/images/logos/webgradients.png",
+  "alt": "webgradients",
+  "oldCat": "online_color"
+ },
+ "grabient": {
+  "name": "grabient",
+  "key": "",
+  "desc": "2017 Grabient by unfold.",
+  "descZh": "2017 Grabient 渐变工具。",
+  "url": "https://www.grabient.com/",
+  "icon": "assets/images/logos/grabient.png",
+  "alt": "grabient",
+  "oldCat": "online_color"
+ },
+ "thedayscolor": {
+  "name": "thedayscolor",
+  "key": "",
+  "desc": "The daily color digest",
+  "descZh": "每日色彩精选。",
+  "url": "https://coolors.co/",
+  "icon": "assets/images/logos/thedayscolor.png",
+  "alt": "thedayscolor",
+  "oldCat": "online_color"
+ },
+ "flatuicolors": {
+  "name": "flatuicolors",
+  "key": "",
+  "desc": "Copy Paste Color Pallette from Flat UI Theme.",
+  "descZh": "复制粘贴 Flat UI 主题配色。",
+  "url": "http://flatuicolors.com/",
+  "icon": "assets/images/logos/flatuicolors.png",
+  "alt": "flatuicolors",
+  "oldCat": "online_color"
+ },
+ "coolors": {
+  "name": "coolors",
+  "key": "",
+  "desc": "The super fast color schemes generator!",
+  "descZh": "超快速配色方案生成器。",
+  "url": "https://coolors.co/",
+  "icon": "assets/images/logos/coolors.png",
+  "alt": "coolors",
+  "oldCat": "online_color"
+ },
+ "colorhunt": {
+  "name": "colorhunt",
+  "key": "",
+  "desc": "Beautiful Color Palettes.",
+  "descZh": "精美配色方案。",
+  "url": "http://www.colorhunt.co/",
+  "icon": "assets/images/logos/colorhunt.png",
+  "alt": "colorhunt",
+  "oldCat": "online_color"
+ },
+ "Adobe Color CC": {
+  "name": "Adobe Color CC",
+  "key": "",
+  "desc": "Create color schemes with the color wheel or browse thousands of color combinations from the Color community.",
+  "descZh": "使用色轮创建配色，或浏览社区海量配色方案。",
+  "url": "https://color.adobe.com/create/color-wheelzh/create/color-wheel",
+  "icon": "assets/images/logos/AdobeColorCC.png",
+  "alt": "Adobe Color CC",
+  "oldCat": "online_color"
+ },
+ "flatuicolorpicker": {
+  "name": "flatuicolorpicker",
+  "key": "",
+  "desc": "Best Flat Colors For UI Design.",
+  "descZh": "适合 UI 设计的最佳扁平配色。",
+  "url": "http://www.flatuicolorpicker.com/",
+  "icon": "assets/images/logos/flatuicolorpicker.png",
+  "alt": "flatuicolorpicker",
+  "oldCat": "online_color"
+ },
+ "trianglify": {
+  "name": "trianglify",
+  "key": "",
+  "desc": "Trianglify Generator.",
+  "descZh": "Trianglify 生成器。",
+  "url": "https://www.grabient.com/",
+  "icon": "assets/images/logos/trianglify.png",
+  "alt": "trianglify",
+  "oldCat": "online_color"
+ },
+ "klart": {
+  "name": "klart",
+  "key": "",
+  "desc": "Beautiful colors and designs to your inbox every week.",
+  "descZh": "每周将精美色彩与设计发送到你的邮箱。",
+  "url": "https://klart.co/colors/",
+  "icon": "assets/images/logos/klart.png",
+  "alt": "klart",
+  "oldCat": "online_color"
+ },
+ "vanschneider": {
+  "name": "vanschneider",
+  "key": "",
+  "desc": "Color Claim was created in 2012 by Tobias van Schneider with the goal to collect & combine unique colors for my future projects.",
+  "descZh": "Color Claim 由 Tobias van Schneider 于 2012 年创建，用于收集和组合独特配色。",
+  "url": "https://color.adobe.com/create/color-wheel",
+  "icon": "assets/images/logos/vanschneider.png",
+  "alt": "vanschneider",
+  "oldCat": "online_color"
+ },
+ "tinypng": {
+  "name": "tinypng",
+  "key": "",
+  "desc": "Optimize your images with a perfect balance in quality and file size.",
+  "descZh": "在画质与文件大小之间取得平衡的图片压缩。",
+  "url": "https://tinypng.com/",
+  "icon": "assets/images/logos/tinypng.png",
+  "alt": "tinypng",
+  "oldCat": "mini_tools"
+ },
+ "goqr": {
+  "name": "goqr",
+  "key": "",
+  "desc": "create QR codes for free (Logo, T-Shirt, vCard, EPS).",
+  "descZh": "免费创建二维码（支持 Logo、T 恤、vCard、EPS）。",
+  "url": "http://goqr.me/",
+  "icon": "assets/images/logos/goqr.png",
+  "alt": "goqr",
+  "oldCat": "mini_tools"
+ },
+ "ezgif": {
+  "name": "ezgif",
+  "key": "",
+  "desc": "simple online GIF maker and toolset for basic animated GIF editing.",
+  "descZh": "简易在线 GIF 制作与基础动图编辑工具集。",
+  "url": "https://ezgif.com",
+  "icon": "assets/images/logos/ezgif.png",
+  "alt": "ezgif",
+  "oldCat": "mini_tools"
+ },
+ "Android 9 patch": {
+  "name": "Android 9 patch",
+  "key": "",
+  "desc": "Android 9-patch shadow generator fully customizable shadows.",
+  "descZh": "Android 9-patch 阴影生成器，阴影完全可定制。",
+  "url": "https://neumorphism.io/",
+  "icon": "assets/images/logos/Android9patch.png",
+  "alt": "Android 9 patch",
+  "oldCat": "mini_tools"
+ },
+ "screen sizes": {
+  "name": "screen sizes",
+  "key": "",
+  "desc": "Viewport Sizes and Pixel Densities for Popular Devices.",
+  "descZh": "主流设备的视口尺寸与像素密度。",
+  "url": "http://screensiz.es/",
+  "icon": "assets/images/logos/screensizes.png",
+  "alt": "screen sizes",
+  "oldCat": "mini_tools"
+ },
+ "base64在线解码": {
+  "name": "base64在线解码",
+  "key": "site_base64_decoder",
+  "desc": "Base64 online encode and decode",
+  "descZh": "Base64 在线编码与解码。",
+  "url": "https://www.base64image.org/",
+  "icon": "assets/images/logos/svgomg.png",
+  "alt": "Base64 Decode Online",
+  "oldCat": "mini_tools"
+ },
+ "MDN Web Docs": {
+  "name": "MDN Web Docs",
+  "key": "",
+  "desc": "The essential web developer reference.",
+  "descZh": "必备的 Web 开发参考文档。",
+  "url": "https://developer.mozilla.org/",
+  "icon": "assets/images/logos/mdn-web-docs.png",
+  "alt": "MDN Web Docs",
+  "oldCat": "mini_tools"
+ },
+ "CodePen": {
+  "name": "CodePen",
+  "key": "",
+  "desc": "Online code editor for front-end.",
+  "descZh": "前端在线代码编辑器。",
+  "url": "https://codepen.io/",
+  "icon": "assets/images/logos/codepen.png",
+  "alt": "CodePen",
+  "oldCat": "mini_tools"
+ },
+ "Can I Use": {
+  "name": "Can I Use",
+  "key": "",
+  "desc": "Browser support tables for web APIs.",
+  "descZh": "Web API 浏览器兼容性查询表。",
+  "url": "https://caniuse.com/",
+  "icon": "assets/images/logos/can-i-use.png",
+  "alt": "Can I Use",
+  "oldCat": "mini_tools"
+ },
+ "Regex101": {
+  "name": "Regex101",
+  "key": "",
+  "desc": "Online regex tester and debugger.",
+  "descZh": "在线正则表达式测试与调试。",
+  "url": "https://regex101.com/",
+  "icon": "assets/images/logos/regex101.png",
+  "alt": "Regex101",
+  "oldCat": "mini_tools"
+ },
+ "wappalyzer": {
+  "name": "wappalyzer",
+  "key": "",
+  "desc": "Identify technology on websites.",
+  "descZh": "识别网站使用的技术。",
+  "url": "https://www.wappalyzer.com/",
+  "icon": "assets/images/logos/wappalyzer.png",
+  "alt": "wappalyzer",
+  "oldCat": "chrome_plugins"
+ },
+ "Panda": {
+  "name": "Panda",
+  "key": "",
+  "desc": "A smart news reader built for productivity.",
+  "descZh": "为提升效率打造的智能新闻阅读器。",
+  "url": "http://usepanda.com/",
+  "icon": "assets/images/logos/usepanda.png",
+  "alt": "Panda",
+  "oldCat": "chrome_plugins"
+ },
+ "sizzy": {
+  "name": "sizzy",
+  "key": "",
+  "desc": "A tool for developing responsive websites crazy-fast.",
+  "descZh": "超快速开发响应式网站的工具。",
+  "url": "https://sizzy.co/",
+  "icon": "assets/images/logos/sizzy.png",
+  "alt": "sizzy",
+  "oldCat": "chrome_plugins"
+ },
+ "csspeeper": {
+  "name": "csspeeper",
+  "key": "",
+  "desc": "Smart CSS viewer tailored for Designers.",
+  "descZh": "面向设计师的智能 CSS 查看器。",
+  "url": "https://csspeeper.com/",
+  "icon": "assets/images/logos/csspeeper.png",
+  "alt": "csspeeper",
+  "oldCat": "chrome_plugins"
+ },
+ "insight": {
+  "name": "insight",
+  "key": "",
+  "desc": "IDE-like code search and navigation, on the cloud.",
+  "descZh": "云端 IDE 风格的代码搜索与导航。",
+  "url": "http://insight.io/",
+  "icon": "assets/images/logos/insight.png",
+  "alt": "insight",
+  "oldCat": "chrome_plugins"
+ },
+ "mustsee": {
+  "name": "mustsee",
+  "key": "",
+  "desc": "Discover the world's most beautiful places at every opened tab.",
+  "descZh": "每个新标签页发现世界最美的地方。",
+  "url": "http://mustsee.earth/",
+  "icon": "assets/images/logos/mustsee.png",
+  "alt": "mustsee",
+  "oldCat": "chrome_plugins"
+ },
+ "微信读书": {
+  "name": "微信读书",
+  "key": "site_weread",
+  "desc": "WeChat Read desktop version.",
+  "descZh": "微信读书桌面版。",
+  "url": "https://weread.qq.com/",
+  "icon": "assets/images/logos/微信读书.jpg",
+  "alt": "WeChat Read",
+  "oldCat": "news_books"
+ },
+ "书栈网": {
+  "name": "书栈网",
+  "key": "site_bookstack",
+  "desc": "Free IT and programming books online.",
+  "descZh": "免费在线 IT 与编程书籍。",
+  "url": "https://www.bookstack.cn/",
+  "icon": "assets/images/logos/书栈网.jpg",
+  "alt": "BookStack",
+  "oldCat": "news_books"
+ },
+ "BBC": {
+  "name": "BBC",
+  "key": "",
+  "desc": "World news and global reporting.",
+  "descZh": "全球新闻与国际报道。",
+  "url": "https://www.bbc.com/",
+  "icon": "assets/images/logos/bbc.png",
+  "alt": "BBC",
+  "oldCat": "news_books"
+ },
+ "The Verge": {
+  "name": "The Verge",
+  "key": "",
+  "desc": "Technology, science and culture news.",
+  "descZh": "科技、科学与文化新闻。",
+  "url": "https://www.theverge.com/",
+  "icon": "assets/images/logos/the-verge.png",
+  "alt": "The Verge",
+  "oldCat": "news_books"
+ },
+ "Goodreads": {
+  "name": "Goodreads",
+  "key": "",
+  "desc": "Book discovery and reviews.",
+  "descZh": "图书发现与书评社区。",
+  "url": "https://www.goodreads.com/",
+  "icon": "assets/images/logos/goodreads.png",
+  "alt": "Goodreads",
+  "oldCat": "news_books"
+ },
+ "Medium": {
+  "name": "Medium",
+  "key": "",
+  "desc": "Platform for reading and writing articles.",
+  "descZh": "阅读与写作文章的平台。",
+  "url": "https://medium.com/",
+  "icon": "assets/images/logos/medium.png",
+  "alt": "Medium",
+  "oldCat": "news_books"
+ },
+ "Inoreader": {
+  "name": "Inoreader",
+  "key": "",
+  "desc": "Take back control of your news feed.",
+  "descZh": "重新掌控你的资讯订阅。",
+  "url": "https://www.inoreader.com/",
+  "icon": "assets/images/logos/inoreader.jpg",
+  "alt": "Inoreader",
+  "oldCat": "blog_forum"
+ },
+ "Hacker News": {
+  "name": "Hacker News",
+  "key": "",
+  "desc": "Social news for hackers and startups.",
+  "descZh": "面向黑客与创业者的科技新闻社区。",
+  "url": "https://news.ycombinator.com/",
+  "icon": "assets/images/logos/hacker-news.jpg",
+  "alt": "Hacker News",
+  "oldCat": "blog_forum"
+ },
+ "经管之家": {
+  "name": "经管之家",
+  "key": "site_pinggu",
+  "desc": "Active economics, management and finance education site.",
+  "descZh": "活跃的经济、管理与金融教育网站。",
+  "url": "https://bbs.pinggu.org/",
+  "icon": "assets/images/logos/经管之家.jpg",
+  "alt": "经管之家",
+  "oldCat": "blog_forum"
+ },
+ "阮一峰的网络日志": {
+  "name": "阮一峰的网络日志",
+  "key": "site_ruan_blog",
+  "desc": "Ruan Yifeng's weekly tech newsletter.",
+  "descZh": "阮一峰每周科技周刊。",
+  "url": "http://www.ruanyifeng.com/blog/",
+  "icon": "assets/images/logos/阮一峰.png",
+  "alt": "阮一峰的网络日志",
+  "oldCat": "blog_forum"
+ },
+ "酷壳": {
+  "name": "酷壳",
+  "key": "site_coolshell",
+  "desc": "CoolShell, tech blog by Hao Chen.",
+  "descZh": "陈皓的技术博客 CoolShell。",
+  "url": "https://www.coolshell.cn/",
+  "icon": "assets/images/logos/coolshell-cn.png",
+  "alt": "酷壳",
+  "oldCat": "blog_forum"
+ },
+ "Dev.to": {
+  "name": "Dev.to",
+  "key": "",
+  "desc": "Community for developers to share articles.",
+  "descZh": "开发者分享文章的技术社区。",
+  "url": "https://dev.to/",
+  "icon": "assets/images/logos/dev-to.png",
+  "alt": "Dev.to",
+  "oldCat": "blog_forum"
+ },
+ "Stack Overflow": {
+  "name": "Stack Overflow",
+  "key": "",
+  "desc": "Q&A community for programmers.",
+  "descZh": "程序员问答社区。",
+  "url": "https://stackoverflow.com/",
+  "icon": "assets/images/logos/stack-overflow.png",
+  "alt": "Stack Overflow",
+  "oldCat": "blog_forum"
+ },
+ "Lobste.rs": {
+  "name": "Lobste.rs",
+  "key": "",
+  "desc": "Computing-focused link aggregation.",
+  "descZh": "关注计算机技术的链接聚合社区。",
+  "url": "https://lobste.rs/",
+  "icon": "assets/images/logos/lobste-rs.png",
+  "alt": "Lobste.rs",
+  "oldCat": "blog_forum"
+ },
+ "Design Guidelines": {
+  "name": "Design Guidelines",
+  "key": "",
+  "desc": "Design Guidelines &mdash; The way products are built.",
+  "descZh": "设计规范——产品的构建方式。",
+  "url": "http://designguidelines.co/",
+  "icon": "assets/images/logos/designguidelines.png",
+  "alt": "Design Guidelines",
+  "oldCat": "design_spec"
+ },
+ "Awesome design systems": {
+  "name": "Awesome design systems",
+  "key": "",
+  "desc": "A collection of awesome design systems.",
+  "descZh": "精选设计系统合集。",
+  "url": "https://github.com/alexpate/awesome-design-systems",
+  "icon": "assets/images/logos/awesome_design_systems.png",
+  "alt": "Awesome design systems",
+  "oldCat": "design_spec"
+ },
+ "Material Design": {
+  "name": "Material Design",
+  "key": "",
+  "desc": "Introduction - Material Design.",
+  "descZh": "Material Design 介绍。",
+  "url": "https://material.io/guidelines/",
+  "icon": "assets/images/logos/Material_Design.png",
+  "alt": "Material Design",
+  "oldCat": "design_spec"
+ },
+ "Human Interface Guidelines": {
+  "name": "Human Interface Guidelines",
+  "key": "",
+  "desc": "Human Interface Guidelines iOS.",
+  "descZh": "iOS 人机界面指南。",
+  "url": "https://developer.apple.com/ios/human-interface-guidelines",
+  "icon": "assets/images/logos/human_interface_guidelines.png",
+  "alt": "Human Interface Guidelines",
+  "oldCat": "design_spec"
+ },
+ "Online image editor": {
+  "name": "Online image editor",
+  "key": "",
+  "desc": "Online image editor",
+  "descZh": "在线图片编辑器。",
+  "url": "https://zaixianps.net/?ref=hrzhanghuan.com",
+  "icon": "assets/images/logos/photoshopetiquette.png",
+  "alt": "Online image editor",
+  "oldCat": "design_spec"
+ },
+ "Photoshop Lady": {
+  "name": "Photoshop Lady",
+  "key": "",
+  "desc": "Your Favourite Photoshop Tutorials in One Place.",
+  "descZh": "你喜爱的 Photoshop 教程集中地。",
+  "url": "http://www.photoshoplady.com/",
+  "icon": "assets/images/logos/PhotoshopLady.png",
+  "alt": "Photoshop Lady",
+  "oldCat": "video_tutorial"
+ },
+ "doyoudo": {
+  "name": "doyoudo",
+  "key": "",
+  "desc": "Creative design software learning platform.",
+  "descZh": "创意设计软件学习平台。",
+  "url": "http://doyoudo.com/",
+  "icon": "assets/images/logos/doyoudo.png",
+  "alt": "doyoudo",
+  "oldCat": "video_tutorial"
+ },
+ "没位道": {
+  "name": "没位道",
+  "key": "site_awd",
+  "desc": "Free WEB UI video courses.",
+  "descZh": "免费 Web UI 视频课程。",
+  "url": "http://www.c945.com/web-ui-tutorial/",
+  "icon": "assets/images/logos/web_ui_tutorial.png",
+  "alt": "Web UI Tutorial",
+  "oldCat": "video_tutorial"
+ },
+ "慕课网": {
+  "name": "慕课网",
+  "key": "site_mooc",
+  "desc": "Programmer's dream factory with UI courses.",
+  "descZh": "程序员的梦想工厂，提供 UI 等课程。",
+  "url": "https://www.imooc.com/",
+  "icon": "assets/images/logos/imooc.png",
+  "alt": "IMOOC",
+  "oldCat": "video_tutorial"
+ }
+}

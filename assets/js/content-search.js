@@ -1,90 +1,145 @@
-//关键词sug
-var hotList = 0;
-$(function() {
-    //当键盘键被松开时发送Ajax获取数据
-    $('#search-text').keyup(function() {
-        var keywords = $(this).val();
-        if (keywords == '') { $('#word').hide(); return };
-        $.ajax({
-            url: 'https://suggestion.baidu.com/su?wd=' + keywords,
-            dataType: 'jsonp',
-            jsonp: 'cb', //回调函数的参数名(键值)key
-            // jsonpCallback: 'fun', //回调函数名(值) value
-            beforeSend: function() {
-                // $('#word').append('<li>正在加载。。。</li>');
-            },
-            success: function(res) {
-                $('#word').empty().show();
-                hotList = res.s.length;
-                if (hotList) {
-                    $("#word").css("display", "block");
-                    for (var i = 0; i < hotList-1; i++) {
-                        if (i===hotList-1){
-                            $("#word").append('<li id="lastHot"><span>' + (i + 1) + "</span>" + res.s[i] + "</li>");
-                        }
-                        else{
-                            $("#word").append("<li><span>" + (i + 1) + "</span>" + res.s[i] + "</li>");
-                        }
-                        $("#word li").eq(i).click(function() {
-                            $('#search-text').val(this.childNodes[1].nodeValue);
-                            window.open(thisSearch + this.childNodes[1].nodeValue);
-                            $('#word').css('display', 'none')
-                        });
-                        if (i === 0) {
-                            $("#word ul li").eq(i).css({
-                                "border-top": "none"
-                            });
-                            $("#word ul span").eq(i).css({
-                                "color": "#fff",
-                                "background": "#f54545"
-                            })
-                        } else if (i === 1) {
-                            $("#word ul span").eq(i).css({
-                                "color": "#fff",
-                                "background": "#ff8547"
-                            })
-                        } else if (i === 2) {
-                            $("#word ul span").eq(i).css({
-                                "color": "#fff",
-                                "background": "#ffac38"
-                            })
-                        }
-                    } 
-                } else {
-                        $("#word").css("display", "none")
-                }
-                    
-                /*
-                if (data.s == '') {
-                    //$('#word').append('<div class="error">Not find  "' + keywords + '"</div>');
-                    $('#word').empty();
-                    $('#word').hide();
-                }
-                $.each(data.s, function() {
-                    $('#word').append('<li>' + this + '</li>');
-                })*/
-            },
-            error: function() {
-                $('#word').empty().show();
-                //$('#word').append('<div class="click_work">Fail "' + keywords + '"</div>');
-                $('#word').hide();
+// 搜索框关键词建议（百度）：防抖 + 输入法兼容 + 安全的 DOM 渲染
+(function ($) {
+    var MAX_TIPS = 8;
+    var DEBOUNCE = 200;
+
+    function bindInput($input) {
+        if (!$input.length) return;
+        $input = $input.first();
+        var $form = $input.closest('form');
+        var $tips = $form.closest('#search').find('.search-smart-tips');
+        var $list = $tips.find('ul');
+        if (!$form.length || !$tips.length || !$list.length) return;
+
+        var timer = null;
+        var reqId = 0;
+        var composing = false;
+        var activeIndex = -1;
+        var words = [];
+
+        function hide() {
+            activeIndex = -1;
+            words = [];
+            $tips.hide();
+            $list.empty();
+        }
+
+        function highlight(index) {
+            if (!words.length) return;
+            if (index < 0) index = words.length - 1;
+            if (index >= words.length) index = 0;
+            activeIndex = index;
+            $list.children('li').removeClass('current').eq(index).addClass('current');
+            $input.val(words[index]);
+        }
+
+        function submitWord(word) {
+            $input.val(word);
+            hide();
+            $form.trigger('submit');
+        }
+
+        function render(list) {
+            $list.empty();
+            words = [];
+            activeIndex = -1;
+            for (var i = 0; i < list.length && words.length < MAX_TIPS; i++) {
+                var text = typeof list[i] === 'string' ? list[i].replace(/^\s+|\s+$/g, '') : '';
+                if (!text) continue;
+                var $li = $('<li></li>').attr('data-word', text);
+                $li.append($('<span></span>').text(words.length + 1));
+                $li.append(document.createTextNode(text));
+                $list.append($li);
+                words.push(text);
             }
-        })
-    })
+            if (!words.length) {
+                $tips.hide();
+                return;
+            }
+            $list.children('li').find('span').each(function (index) {
+                if (index === 0) $(this).css({ color: '#fff', background: '#f54545' });
+                else if (index === 1) $(this).css({ color: '#fff', background: '#ff8547' });
+                else if (index === 2) $(this).css({ color: '#fff', background: '#ffac38' });
+            });
+            $tips.show();
+        }
 
-    //点击搜索数据复制给搜索框
-    $(document).on('click', '#word li', function() {
-        var word = $(this).text().replace(/^[0-9]/, '');
-        $('#search-text').val(word);
-        $('#word').empty();
-        $('#word').hide();
-        //$("form").submit();
-         $('.submit').trigger('click');//触发搜索事件
-    })
-    //$(document).on('click', '.container,.banner-video,nav', function() {
-    $(document).on('click', '.io-grey-mode', function() {
-        $('#word').empty();
-        $('#word').hide();
-    })
+        function fetchTips(keyword) {
+            var id = ++reqId;
+            var kw = String(keyword || '').replace(/^\s+|\s+$/g, '');
+            if (!kw) {
+                hide();
+                return;
+            }
+            $.ajax({
+                url: 'https://suggestion.baidu.com/su',
+                data: { wd: kw },
+                dataType: 'jsonp',
+                jsonp: 'cb',
+                cache: false,
+                timeout: 5000,
+                success: function (res) {
+                    if (id !== reqId) return;
+                    render(res && $.isArray(res.s) ? res.s : []);
+                },
+                error: function () {
+                    if (id === reqId) hide();
+                }
+            });
+        }
 
-})
+        function scheduleFetch() {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                fetchTips($input.val());
+            }, DEBOUNCE);
+        }
+
+        $input.on('compositionstart', function () {
+            composing = true;
+            clearTimeout(timer);
+        });
+        $input.on('compositionend', function () {
+            composing = false;
+            scheduleFetch();
+        });
+        $input.on('input', function () {
+            if (composing) return;
+            scheduleFetch();
+        });
+        $input.on('keydown', function (e) {
+            if (e.isComposing || composing || e.keyCode === 229) return;
+            if (e.keyCode === 40) {
+                if (words.length) { e.preventDefault(); highlight(activeIndex + 1); }
+            } else if (e.keyCode === 38) {
+                if (words.length) { e.preventDefault(); highlight(activeIndex - 1); }
+            } else if (e.keyCode === 27) {
+                hide();
+            } else if (e.keyCode === 13) {
+                if (activeIndex >= 0 && words[activeIndex]) {
+                    e.preventDefault();
+                    submitWord(words[activeIndex]);
+                }
+            }
+        });
+        $list.on('mousedown', 'li', function (e) {
+            e.preventDefault();
+        });
+        $list.on('click', 'li', function () {
+            submitWord($(this).attr('data-word'));
+        });
+        $input.on('blur', function () {
+            setTimeout(function () {
+                if (document.activeElement !== $input[0]) hide();
+            }, 150);
+        });
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('#search').length) hide();
+        });
+    }
+
+    $(function () {
+        bindInput($('#search-text'));
+        bindInput($('#m_search-text'));
+    });
+})(jQuery);

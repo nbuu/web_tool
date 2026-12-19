@@ -1,2 +1,151 @@
-<p>找不到页面（404 not found） </p>
+<!DOCTYPE html>
+<html lang="zh-CN">
 
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 - 页面未找到 | Web Navigator</title>
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <style>
+        :root {
+            --bg: #f4f6fa;
+            --card: #ffffff;
+            --text: #0f1b33;
+            --muted: #64748b;
+            --accent: #3b6cf6;
+            --accent-2: #22c1dc;
+            --shadow: 0 24px 60px -20px rgba(36, 72, 190, 0.28);
+        }
+
+        body.dark {
+            --bg: #1b1d1f;
+            --card: #2c2e2f;
+            --text: #f3f6fc;
+            --muted: #9aa3b2;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 560px;
+            padding: 48px 36px 40px;
+            text-align: center;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s;
+        }
+
+        .code {
+            margin: 0;
+            font-size: 96px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title {
+            margin: 18px 0 8px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .desc {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .desc-en {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: var(--muted);
+            opacity: 0.85;
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 26px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 10px 24px rgba(59, 108, 246, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(59, 108, 246, 0.45);
+        }
+
+        .btn-ghost {
+            color: var(--text);
+            border: 1px solid rgba(128, 128, 128, 0.3);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(128, 128, 128, 0.12);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('wn_theme'); } catch (e) {}
+            var dark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (dark) document.body.classList.add('dark');
+        })();
+    </script>
+    <main class="card">
+        <p class="code">404</p>
+        <h1 class="title">页面未找到</h1>
+        <p class="desc">抱歉，你访问的页面不存在或已被移除。</p>
+        <p class="desc desc-en">Sorry, the page you are looking for doesn't exist or has been moved.</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="/">返回首页 / Back to Home</a>
+            <a class="btn btn-ghost" href="/zh/">中文版</a>
+        </div>
+    </main>
+</body>
+
+</html>
