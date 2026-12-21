@@ -4,7 +4,7 @@
 
 A static, bilingual web directory: 10 curated categories, 259 hand-picked sites and 1,000+ local-first online tools (`html-tools/`). No framework, no login required; sponsored slots are clearly labeled.
 
-Live: https://web.gitapp.cn/ (Chinese: https://web.gitapp.cn/zh/)
+Live: https://tool25.com/ (Chinese: https://tool25.com/zh/)
 
 ## Features
 
@@ -99,7 +99,7 @@ Everything is static — deploy the repository root with an empty build command 
 - **GitHub Pages**: enable Pages on the root directory
 - **Vercel / Netlify / Nginx**: publish the repository root; for Nginx use `try_files $uri $uri/ /index.html;` and `error_page 404 /404.html;`
 
-`ORIGIN` in `scripts/build.mjs` is the production domain (`https://web.gitapp.cn`). Change it and rebuild to update canonical URLs, hreflang, the sitemap and `llms.txt`.
+`ORIGIN` in `scripts/lib/html.mjs` is the production domain (`https://tool25.com`). Change it and rebuild to update canonical URLs, hreflang, the sitemap and `llms.txt`.
 
 ## Contributing
 

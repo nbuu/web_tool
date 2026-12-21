@@ -1,5 +1,5 @@
 /* Web Navigator service worker — app shell + runtime cache */
-const VERSION = 'wn-v4';
+const VERSION = 'wn-v5';
 const SHELL = [
   './',
   './zh/',
@@ -9,6 +9,8 @@ const SHELL = [
   './assets/js/i18n.js',
   './assets/images/favicon.svg',
   './assets/images/logo-mark.svg',
+  './assets/images/og-cover-en.png',
+  './assets/images/og-cover-zh.png',
   './manifest.webmanifest'
 ];
 

@@ -1,5 +1,24 @@
 // Category & site detail page builders
-import { head, header, footer, icon, esc, ORIGIN, leaderboardAd, rectAd, nativeAd } from './html.mjs';
+import { head, header, footer, icon, esc, ORIGIN, REPO, monthToDate, truncate, leaderboardAd, rectAd, nativeAd } from './html.mjs';
+
+function orgNode(origin) {
+  return {
+    '@type': 'Organization',
+    '@id': origin + '/#organization',
+    name: 'Web Navigator',
+    url: origin + '/',
+    logo: { '@type': 'ImageObject', url: origin + '/assets/images/icon-512.png', width: 512, height: 512 },
+    sameAs: [REPO]
+  };
+}
+
+function siteMetaDesc(name, desc, catName, pricingLabel, lang) {
+  const hasEnd = /[.!?。！？]$/.test(desc);
+  const base = lang === 'zh'
+    ? `${name}（${catName}）：${desc}${hasEnd ? '' : '。'}${pricingLabel}，含同类替代与相关推荐。`
+    : `${name} (${catName}): ${desc}${hasEnd ? '' : '.'} ${pricingLabel}. Alternatives & related tools.`;
+  return truncate(base, 158);
+}
 
 function logoSrc(prefix, site) {
   return prefix + site.icon;
@@ -17,11 +36,11 @@ function card(prefix, site, href, ec) {
   return `<article class="site-card">
   <a class="site-main" href="${href}">
     <span class="site-logo"><img src="${logoSrc(prefix, site)}" alt="${esc(site.alt || name)}" loading="lazy" width="42" height="42"></span>
-    <span class="site-body">
-      <span class="site-name">${esc(name)}</span>
+    <div class="site-body">
+      <h3 class="site-name">${esc(name)}</h3>
       <span class="site-desc">${esc(desc)}</span>
       <span class="site-meta">${pricingBadge(site, ec.T)}</span>
-    </span>
+    </div>
   </a>
 </article>`;
 }
@@ -31,10 +50,10 @@ function altCard(prefix, site, href, ec) {
   const desc = ec.siteDesc(site);
   return `<a class="alt-card" href="${href}">
   <img src="${logoSrc(prefix, site)}" alt="" loading="lazy" width="34" height="34">
-  <span class="alt-card-body">
-    <span class="alt-card-name">${esc(name)}</span>
+  <div class="alt-card-body">
+    <h3 class="alt-card-name">${esc(name)}</h3>
     <span class="alt-card-desc">${esc(desc)}</span>
-  </span>
+  </div>
 </a>`;
 }
 
@@ -89,13 +108,16 @@ export function categoryPage(cat, ec) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      orgNode(origin),
       {
         '@type': 'CollectionPage',
         name: catName,
         description: catDesc,
         url: origin + canonicalPath,
         inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
-        isPartOf: { '@type': 'WebSite', name: 'Web Navigator', url: origin + '/' },
+        dateModified: monthToDate(ec.updated),
+        publisher: { '@id': origin + '/#organization' },
+        isPartOf: { '@type': 'WebSite', '@id': origin + (lang === 'zh' ? '/zh/#website' : '/#website'), name: 'Web Navigator', url: origin + (lang === 'zh' ? '/zh/' : '/') },
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: sites.length,
@@ -174,21 +196,24 @@ export function sitePage(site, cat, ec, related, alternatives) {
   const canonicalPath = lang === 'zh' ? `/zh/site/${site.slug}/` : `/site/${site.slug}/`;
   const altPath = lang === 'zh' ? `/site/${site.slug}/` : `/zh/site/${site.slug}/`;
   const title = lang === 'zh' ? `${name} - ${catName} | Web Navigator` : `${name} — ${catName} | Web Navigator`;
-  const metaDesc = `${name}: ${desc}`.slice(0, 158);
   const pricing = site.pricing || 'free';
   const pricingLabel = T[pricing === 'paid' ? 'pricing_paid' : pricing === 'freemium' ? 'pricing_freemium' : 'pricing_free'];
+  const metaDesc = siteMetaDesc(name, desc, catName, pricingLabel, lang);
   const tags = site.tags || [];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      orgNode(origin),
       {
         '@type': 'WebPage',
         name: title,
         description: metaDesc,
         url: origin + canonicalPath,
         inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
-        isPartOf: { '@type': 'WebSite', name: 'Web Navigator', url: origin + '/' },
+        dateModified: monthToDate(site.updated || ec.updated),
+        publisher: { '@id': origin + '/#organization' },
+        isPartOf: { '@type': 'WebSite', '@id': origin + (lang === 'zh' ? '/zh/#website' : '/#website'), name: 'Web Navigator', url: origin + (lang === 'zh' ? '/zh/' : '/') },
         about: { '@type': 'WebSite', name, url: site.url }
       },
       {

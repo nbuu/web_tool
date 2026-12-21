@@ -181,6 +181,11 @@
       /* 返回主页胶囊 */
       '#tcHome{position:fixed;bottom:20px;left:20px;padding:10px 16px 10px 13px;border-radius:var(--tc-radius-pill)}',
       '#tcHome svg{width:16px;height:16px;flex-shrink:0}',
+      /* 主站导航胶囊 */
+      '#tcNav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:var(--tc-radius-pill);color:var(--tc-accent)}',
+      '#tcNav svg{width:15px;height:15px;flex-shrink:0}',
+      '#tcNav:hover{transform:translateX(-50%) translateY(-2px)}',
+      '#tcNav:active{transform:translateX(-50%)}',
       /* 主题切换圆钮 */
       '#tcThemeBtn{position:fixed;bottom:20px;right:20px;width:46px;height:46px;padding:0;border-radius:var(--tc-radius-circle);background:none;border:1.5px solid var(--tc-border)}',
       '#tcThemeBtn svg{width:18px;height:18px}',
@@ -192,6 +197,7 @@
       '@media(max-width:600px){',
       '  #tcHome{left:14px;bottom:14px;width:46px;height:46px;padding:0;border-radius:var(--tc-radius-circle)}',
       '  #tcHome .tc-label{display:none}',
+      '  #tcNav{bottom:14px;padding:8px 12px;font-size:12.5px}',
       '  #tcThemeBtn{right:14px;bottom:14px}',
       '}',
       /* 打印隐藏 */
@@ -218,6 +224,11 @@
   var SVG_SUN =
     '<svg class="tc-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
 
+  var SVG_NAV =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"></path></svg>';
+
+  var WEB_NAV_URL = 'https://tool25.com/zh/';
+
   /* --------------------------------------------------------
    * 5. 注入 FAB 外壳
    * ------------------------------------------------------ */
@@ -239,6 +250,15 @@
     home.setAttribute('title', '返回全部工具');
     home.innerHTML = SVG_BACK + '<span class="tc-label">全部工具</span>';
 
+    // 主站导航胶囊
+    var nav = doc.createElement('a');
+    nav.id = 'tcNav';
+    nav.className = 'tc-fab';
+    nav.href = WEB_NAV_URL;
+    nav.setAttribute('aria-label', '浏览 Web Navigator 精选网站导航');
+    nav.setAttribute('title', '浏览 Web Navigator 精选网站导航');
+    nav.innerHTML = SVG_NAV + '<span class="tc-label">Web Navigator 导航</span>';
+
     // 主题切换圆钮
     var themeBtn = doc.createElement('button');
     themeBtn.id = 'tcThemeBtn';
@@ -252,6 +272,7 @@
     });
 
     wrap.appendChild(home);
+    wrap.appendChild(nav);
     wrap.appendChild(themeBtn);
     doc.body.appendChild(wrap);
 

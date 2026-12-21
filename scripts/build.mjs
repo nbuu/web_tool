@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { ORIGIN, REPO, esc, icon, ENGINES, head, header, footer, leaderboardAd, sidebarAd, nativeAd } from './lib/html.mjs';
+import { ORIGIN, REPO, esc, icon, monthToDate, ENGINES, head, header, footer, leaderboardAd, sidebarAd, nativeAd } from './lib/html.mjs';
 import { categoryPage, sitePage } from './lib/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -92,19 +92,22 @@ function searchAttr(s, cname) {
     .join(' ').toLowerCase().replace(/"/g, '&quot;');
 }
 
-function homeCard(s, c, lang, prefix) {
+function homeCard(s, c, lang, prefix, siteHref) {
   const T = i18n[lang];
   const name = siteName(s, lang);
   const desc = siteDesc(s, lang);
   return `<article class="site-card" data-slug="${s.slug}" data-cat="${c.slug}" data-search="${searchAttr(s, catName(c, lang))}">
   <a class="site-main" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-visit-slug="${s.slug}">
     <span class="site-logo"><img src="${prefix}${s.icon}" alt="${esc(s.alt || name)}" loading="lazy" width="42" height="42"></span>
-    <span class="site-body">
-      <span class="site-name">${esc(name)}</span>
+    <div class="site-body">
+      <h3 class="site-name">${esc(name)}</h3>
       <span class="site-desc">${esc(desc)}</span>
-      <span class="site-meta">${pricingBadge(s, T)}</span>
-    </span>
+    </div>
   </a>
+  <div class="site-foot">
+    <span class="site-meta">${pricingBadge(s, T)}</span>
+    <a class="site-details" href="${siteHref(s.slug)}" aria-label="${esc(name)} — ${esc(T.card_details)}">${esc(T.card_details)}</a>
+  </div>
   <button type="button" class="pin-btn" data-slug="${s.slug}" aria-pressed="false" aria-label="${esc(T.card_pin)}" title="${esc(T.card_pin)}">${icon('pin')}</button>
 </article>`;
 }
@@ -113,10 +116,12 @@ function buildHome(lang) {
   const zh = lang === 'zh';
   const T = i18n[lang];
   const prefix = zh ? '../' : './';
-  const homeHref = zh ? '../' : './';
+  const homeHref = './';
   const altHref = zh ? '../' : './zh/';
   const altLang = zh ? 'en' : 'zh';
-  const catHref = (slug) => `${prefix}category/${slug}/`;
+  const pageBase = './';
+  const catHref = (slug) => `${pageBase}category/${slug}/`;
+  const siteHref = (slug) => `${pageBase}site/${slug}/`;
   const engines = ENGINES[lang].map(e => ({ ...e, ph: T[e.key] }));
   const defaultEngine = zh ? 'baidu' : 'google';
   const dataSearch = (c) => c.sites.map(s => searchAttr(s, catName(c, lang))).join(' ');
@@ -135,7 +140,7 @@ function buildHome(lang) {
     <a class="cat-more" href="${catHref(c.slug)}">${esc(T.page_directory)} ${icon('chevronRight')}</a>
   </div>
   <div class="site-grid">
-${c.sites.map(s => homeCard(s, c, lang, prefix)).join('\n')}
+${c.sites.map(s => homeCard(s, c, lang, prefix, siteHref)).join('\n')}
   </div>
 </section>`).join('\n');
 
@@ -159,7 +164,7 @@ ${c.sites.map(s => homeCard(s, c, lang, prefix)).join('\n')}
     : `Web Navigator — Curated websites & online tools for the world`;
   const description = zh
     ? 'Web Navigator 人工精选 259 个全球优质网站与 1000+ 本地运行的在线工具：AI、开发、设计、生物信息、学习、影音与生活常用，无需登录，赞助广告位清晰标注。'
-    : 'Web Navigator is a hand-picked directory of 259 quality websites and 1,000+ local-first online tools — AI, developer, design, bioinformatics, learning, media and everyday essentials. No login required; sponsored slots are clearly labeled.';
+    : 'Web Navigator: 259 hand-picked websites and 1,000+ local-first online tools — AI, dev, design, bioinformatics, learning, media. No login required.';
 
   let redirectScript = '';
   if (!zh) {
@@ -172,14 +177,24 @@ ${c.sites.map(s => homeCard(s, c, lang, prefix)).join('\n')}
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebSite',
+        '@type': 'Organization',
+        '@id': ORIGIN + '/#organization',
         name: 'Web Navigator',
         url: ORIGIN + '/',
+        logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/images/icon-512.png', width: 512, height: 512 },
+        sameAs: [REPO]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': ORIGIN + (zh ? '/zh/#website' : '/#website'),
+        name: 'Web Navigator',
+        url: ORIGIN + (zh ? '/zh/' : '/'),
         inLanguage: zh ? 'zh-CN' : 'en',
         description,
+        publisher: { '@id': ORIGIN + '/#organization' },
         potentialAction: {
           '@type': 'SearchAction',
-          target: { '@type': 'EntryPoint', urlTemplate: ORIGIN + '/?q={search_term_string}' },
+          target: { '@type': 'EntryPoint', urlTemplate: ORIGIN + (zh ? '/zh/?q={search_term_string}' : '/?q={search_term_string}') },
           'query-input': 'required name=search_term_string'
         }
       },
@@ -368,30 +383,33 @@ console.log(`Home pages: 2, category pages: ${data.categories.length * 2}, site 
 /* ======================= sitemap.xml ======================= */
 {
   const urls = [];
-  const add = (loc, priority, changefreq = 'weekly') => { const u = { loc, priority, changefreq, hreflang: [] }; urls.push(u); return u; };
-  const home = add(ORIGIN + '/', '1.0', 'daily');
-  const zhHome = add(ORIGIN + '/zh/', '0.9', 'daily');
+  const add = (loc, priority, changefreq = 'weekly', lastmod = BUILD_DATE) => { const u = { loc, priority, changefreq, lastmod, hreflang: [] }; urls.push(u); return u; };
+  const homeLastmod = monthToDate(data.updated, BUILD_DATE);
+  const home = add(ORIGIN + '/', '1.0', 'daily', homeLastmod);
+  const zhHome = add(ORIGIN + '/zh/', '0.9', 'daily', homeLastmod);
   home.hreflang = [['en', home.loc], ['zh-CN', zhHome.loc], ['x-default', home.loc]];
   zhHome.hreflang = home.hreflang;
   for (const cat of data.categories) {
-    const en = add(`${ORIGIN}/category/${cat.slug}/`, '0.8');
-    const zh = add(`${ORIGIN}/zh/category/${cat.slug}/`, '0.7');
+    const catLastmod = monthToDate(cat.sites.reduce((m, s) => (s.updated && s.updated > m ? s.updated : m), data.updated || ''), BUILD_DATE);
+    const en = add(`${ORIGIN}/category/${cat.slug}/`, '0.8', 'weekly', catLastmod);
+    const zh = add(`${ORIGIN}/zh/category/${cat.slug}/`, '0.7', 'weekly', catLastmod);
     en.hreflang = [['en', en.loc], ['zh-CN', zh.loc], ['x-default', en.loc]];
     zh.hreflang = en.hreflang;
+    for (const s of cat.sites) {
+      const lastmod = monthToDate(s.updated || data.updated, BUILD_DATE);
+      const enSite = add(`${ORIGIN}/site/${s.slug}/`, '0.6', 'monthly', lastmod);
+      const zhSite = add(`${ORIGIN}/zh/site/${s.slug}/`, '0.5', 'monthly', lastmod);
+      enSite.hreflang = [['en', enSite.loc], ['zh-CN', zhSite.loc], ['x-default', enSite.loc]];
+      zhSite.hreflang = enSite.hreflang;
+    }
   }
-  for (const s of allSites) {
-    const en = add(`${ORIGIN}/site/${s.slug}/`, '0.6', 'monthly');
-    const zh = add(`${ORIGIN}/zh/site/${s.slug}/`, '0.5', 'monthly');
-    en.hreflang = [['en', en.loc], ['zh-CN', zh.loc], ['x-default', en.loc]];
-    zh.hreflang = en.hreflang;
-  }
-  const tools = add(ORIGIN + '/html-tools/', '0.8');
-  tools.hreflang = [['en', tools.loc]];
+  const tools = add(ORIGIN + '/html-tools/', '0.8', 'weekly');
+  tools.hreflang = [['zh-CN', tools.loc]];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
 ${u.hreflang.map(([h, href]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${href}"/>`).join('\n')}
@@ -419,6 +437,12 @@ ${u.hreflang.map(([h, href]) => `    <xhtml:link rel="alternate" hreflang="${h}"
     lines.push(`- [${catName(c, 'en')}](${ORIGIN}/category/${c.slug}/): ${catDesc(c, 'en')} (${c.sites.length} sites)`);
   }
   lines.push('');
+  lines.push('## 中文分类');
+  lines.push('');
+  for (const c of data.categories) {
+    lines.push(`- [${catName(c, 'zh')}](${ORIGIN}/zh/category/${c.slug}/): ${catDesc(c, 'zh')}（${c.sites.length} 个站点）`);
+  }
+  lines.push('');
   lines.push('## Representative sites');
   lines.push('');
   for (const c of data.categories) {
@@ -436,7 +460,7 @@ ${u.hreflang.map(([h, href]) => `    <xhtml:link rel="alternate" hreflang="${h}"
 }
 
 /* ======================= robots.txt ======================= */
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\nSitemap: ${ORIGIN}/html-tools/sitemap.xml\n`);
 
 /* ======================= manifest.webmanifest ======================= */
 write('manifest.webmanifest', JSON.stringify({
@@ -449,6 +473,8 @@ write('manifest.webmanifest', JSON.stringify({
   background_color: '#F4F6FA',
   theme_color: '#3B6CF6',
   icons: [
+    { src: 'assets/images/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'assets/images/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
     { src: 'assets/images/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
     { src: 'assets/images/logo-mark.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
   ]
@@ -456,7 +482,7 @@ write('manifest.webmanifest', JSON.stringify({
 
 /* ======================= sw.js ======================= */
 write('sw.js', `/* Web Navigator service worker — app shell + runtime cache */
-const VERSION = 'wn-v4';
+const VERSION = 'wn-v5';
 const SHELL = [
   './',
   './zh/',
@@ -466,6 +492,8 @@ const SHELL = [
   './assets/js/i18n.js',
   './assets/images/favicon.svg',
   './assets/images/logo-mark.svg',
+  './assets/images/og-cover-en.png',
+  './assets/images/og-cover-zh.png',
   './manifest.webmanifest'
 ];
 

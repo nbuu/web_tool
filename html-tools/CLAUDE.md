@@ -112,7 +112,7 @@ showcase 范例见 `tools/calculator/tip-calculator.html`。
 
 - **字体**: Space Grotesk（正文）、JetBrains Mono（代码/输入）
 - **主题**: 暗色赛博朋克为主，CSS 变量驱动，支持 `[data-theme="light"]` 覆盖
-- **域名**: `tools.realtime-ai.chat`（sitemap、canonical URL、OG 标签等）
+- **域名**: `tool25.com/html-tools`（正式域名 tool25.com）（sitemap、canonical URL、OG 标签等）
 
 ## CI/CD
 

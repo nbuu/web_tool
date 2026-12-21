@@ -31,7 +31,7 @@ const EN_JSON = path.join(ROOT_DIR, 'i18n', 'en.json');
 const ZH_JSON = path.join(ROOT_DIR, 'i18n', 'zh-CN.json');
 
 // 网站域名 (不带尾部斜杠)
-const SITE_URL = 'https://tools.realtime-ai.chat';
+const SITE_URL = 'https://tool25.com/html-tools';
 
 // 优先显示的分类顺序
 const PRIORITY_CATEGORIES = [
@@ -328,6 +328,8 @@ ${cards}
       </section>
       <footer class="cat-footer">
         <a href="../../index.html">← 返回 WebUtils 全部工具</a>
+        <span>·</span>
+        <a href="https://tool25.com/zh/">浏览 Web Navigator 精选网站导航 →</a>
       </footer>
     </main>
   </body>

@@ -4,7 +4,7 @@
 
 面向全球用户的静态网址导航：人工精选 10 大分类、259 个优质站点 + 1000+ 本地运行的在线工具（`html-tools/`）。中英双语独立静态页面、无框架、无需登录（赞助广告位清晰标注）。
 
-在线预览：https://web.gitapp.cn/ （中文：https://web.gitapp.cn/zh/）
+在线预览：https://tool25.com/ （中文：https://tool25.com/zh/）
 
 ## 功能特点
 
@@ -99,7 +99,7 @@ node scripts/build.mjs
 - **GitHub Pages**：启用 Pages 并选择根目录
 - **Vercel / Netlify / Nginx**：发布目录为仓库根目录；Nginx 可用 `try_files $uri $uri/ /index.html;`，并设置 `error_page 404 /404.html;`
 
-`scripts/build.mjs` 中的 `ORIGIN` 为站点正式域名（当前 `https://web.gitapp.cn`），更换域名时修改该常量后重新构建即可更新 canonical、hreflang、sitemap 与 llms.txt。
+`scripts/lib/html.mjs` 中的 `ORIGIN` 为站点正式域名（当前 `https://tool25.com`），更换域名时修改该常量后重新构建即可更新 canonical、hreflang、sitemap 与 llms.txt。
 
 ## 反馈与贡献
 

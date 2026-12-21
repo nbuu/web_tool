@@ -2,39 +2,52 @@
 
 > Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no login. Sponsored slots are clearly labeled. Curated by a bioinformatics researcher.
 
-Canonical: https://web.gitapp.cn/
-Chinese: https://web.gitapp.cn/zh/
-Tools: https://web.gitapp.cn/html-tools/
+Canonical: https://tool25.com/
+Chinese: https://tool25.com/zh/
+Tools: https://tool25.com/html-tools/
 Source: https://github.com/geeeeeeeek/web_tool
 
 ## Categories
 
-- [AI Tools](https://web.gitapp.cn/category/ai-tools/): The AI assistants, coding copilots and image generators worth your time — from ChatGPT and Claude to Cursor and ComfyUI. (30 sites)
-- [Developer Tools](https://web.gitapp.cn/category/dev-tools/): Where developers actually work: code hosting, docs, cloud platforms, package registries, API testing and static hosting. (33 sites)
-- [Design & Creative](https://web.gitapp.cn/category/design-tools/): Interface, graphic, 3D and motion tools, plus colour pickers and image optimisers for the full design workflow. (34 sites)
-- [Assets & Inspiration](https://web.gitapp.cn/category/design-assets/): Photos, illustrations, icons, fonts and design inspiration — free and premium libraries curated for quality. (43 sites)
-- [Productivity & Office](https://web.gitapp.cn/category/productivity/): Notes, writing aids, project management, translation and presentation tools that keep the workday moving. (21 sites)
-- [Learning & Reference](https://web.gitapp.cn/category/learning/): Courses, books, papers and reference works for self-learners, students and researchers. (20 sites)
-- [Bioinformatics](https://web.gitapp.cn/category/bioinfo/): Databases, software and sequence-analysis platforms for bioinformatics and life-science research — a signature collection. (16 sites)
-- [Media & Entertainment](https://web.gitapp.cn/category/media/): Video, music, games and film discovery — the platforms people actually use every day. (22 sites)
-- [Communities & News](https://web.gitapp.cn/category/community/): Discussion forums, tech blogs, news outlets and professional networks across the English and Chinese web. (20 sites)
-- [Everyday & Utilities](https://web.gitapp.cn/category/utilities/): Search engines, email, maps, shopping, payments and handy calculators for everyday life. (20 sites)
+- [AI Tools](https://tool25.com/category/ai-tools/): The AI assistants, coding copilots and image generators worth your time — from ChatGPT and Claude to Cursor and ComfyUI. (30 sites)
+- [Developer Tools](https://tool25.com/category/dev-tools/): Where developers actually work: code hosting, docs, cloud platforms, package registries, API testing and static hosting. (33 sites)
+- [Design & Creative](https://tool25.com/category/design-tools/): Interface, graphic, 3D and motion tools, plus colour pickers and image optimisers for the full design workflow. (34 sites)
+- [Assets & Inspiration](https://tool25.com/category/design-assets/): Photos, illustrations, icons, fonts and design inspiration — free and premium libraries curated for quality. (43 sites)
+- [Productivity & Office](https://tool25.com/category/productivity/): Notes, writing aids, project management, translation and presentation tools that keep the workday moving. (21 sites)
+- [Learning & Reference](https://tool25.com/category/learning/): Courses, books, papers and reference works for self-learners, students and researchers. (20 sites)
+- [Bioinformatics](https://tool25.com/category/bioinfo/): Databases, software and sequence-analysis platforms for bioinformatics and life-science research — a signature collection. (16 sites)
+- [Media & Entertainment](https://tool25.com/category/media/): Video, music, games and film discovery — the platforms people actually use every day. (22 sites)
+- [Communities & News](https://tool25.com/category/community/): Discussion forums, tech blogs, news outlets and professional networks across the English and Chinese web. (20 sites)
+- [Everyday & Utilities](https://tool25.com/category/utilities/): Search engines, email, maps, shopping, payments and handy calculators for everyday life. (20 sites)
+
+## 中文分类
+
+- [AI 工具](https://tool25.com/zh/category/ai-tools/): 值得一试的 AI 助手、编程副驾与图像生成工具——从 ChatGPT、Claude 到 Cursor、ComfyUI。（30 个站点）
+- [开发工具](https://tool25.com/zh/category/dev-tools/): 开发者日常真正会用到的：代码托管、文档、云平台、包管理、API 调试与静态托管。（33 个站点）
+- [设计与创意](https://tool25.com/zh/category/design-tools/): 界面、平面、三维与动效工具，以及配色和图片压缩优化，覆盖完整设计流程。（34 个站点）
+- [素材与灵感](https://tool25.com/zh/category/design-assets/): 图片、插画、图标、字体与设计灵感——精选免费与付费素材库。（43 个站点）
+- [效率办公](https://tool25.com/zh/category/productivity/): 笔记、写作、项目管理、翻译与演示工具，让日常工作更顺畅。（21 个站点）
+- [学习与参考](https://tool25.com/zh/category/learning/): 面向自学者、学生与研究者的课程、图书、论文与参考资料。（20 个站点）
+- [生物信息](https://tool25.com/zh/category/bioinfo/): 生物信息与生命科学研究的数据库、软件与序列分析平台——本站的特色专栏。（16 个站点）
+- [影音娱乐](https://tool25.com/zh/category/media/): 视频、音乐、游戏与影视发现——大家每天都在用的娱乐平台。（22 个站点）
+- [社区与资讯](https://tool25.com/zh/category/community/): 中英文互联网的讨论社区、技术博客、新闻媒体与职业社交网络。（20 个站点）
+- [生活与常用](https://tool25.com/zh/category/utilities/): 搜索引擎、邮箱、地图、购物、支付与实用计算器，覆盖日常生活。（20 个站点）
 
 ## Representative sites
 
-- AI Tools: [ChatGPT](https://web.gitapp.cn/site/chat-openai/), [Claude](https://web.gitapp.cn/site/claude/), [Gemini](https://web.gitapp.cn/site/gemini-google/), [Perplexity](https://web.gitapp.cn/site/perplexity/), [Midjourney](https://web.gitapp.cn/site/midjourney/)
-- Developer Tools: [GitHub](https://web.gitapp.cn/site/github/), [MDN Web Docs](https://web.gitapp.cn/site/developer-mozilla/), [Stack Overflow](https://web.gitapp.cn/site/stackoverflow/), [Can I Use](https://web.gitapp.cn/site/caniuse/), [Regex101](https://web.gitapp.cn/site/regex101/)
-- Design & Creative: [Figma](https://web.gitapp.cn/site/figma/), [Sketch](https://web.gitapp.cn/site/sketch/), [Framer](https://web.gitapp.cn/site/framer/), [Blender](https://web.gitapp.cn/site/blender/), [Adobe Photoshop](https://web.gitapp.cn/site/photoshop/)
-- Assets & Inspiration: [Unsplash](https://web.gitapp.cn/site/unsplash/), [Pexels](https://web.gitapp.cn/site/pexels/), [Pixabay](https://web.gitapp.cn/site/pixabay/), [Freepik](https://web.gitapp.cn/site/freepik/), [Dribbble](https://web.gitapp.cn/site/dribbble/)
-- Productivity & Office: [Notion](https://web.gitapp.cn/site/notion/), [Grammarly](https://web.gitapp.cn/site/grammarly/), [Inoreader](https://web.gitapp.cn/site/inoreader/), [Youdao Dictionary](https://web.gitapp.cn/site/youdao/), [Youdao Translate](https://web.gitapp.cn/site/fanyi-youdao/)
-- Learning & Reference: [Wikipedia](https://web.gitapp.cn/site/wikipedia/), [Coursera](https://web.gitapp.cn/site/coursera/), [Duolingo](https://web.gitapp.cn/site/duolingo/), [Goodreads](https://web.gitapp.cn/site/goodreads/), [WeRead](https://web.gitapp.cn/site/weread-qq/)
-- Bioinformatics: [NCBI](https://web.gitapp.cn/site/ncbi-nlm-nih/), [Bioconda](https://web.gitapp.cn/site/anaconda/), [R Project](https://web.gitapp.cn/site/r-project/), [Bioconductor](https://web.gitapp.cn/site/bioconductor/), [Galaxy Project](https://web.gitapp.cn/site/galaxy-project/)
-- Media & Entertainment: [YouTube](https://web.gitapp.cn/site/youtube/), [Netflix](https://web.gitapp.cn/site/netflix/), [Spotify](https://web.gitapp.cn/site/spotify/), [Twitch](https://web.gitapp.cn/site/twitch/), [Vimeo](https://web.gitapp.cn/site/vimeo/)
-- Communities & News: [Reddit](https://web.gitapp.cn/site/reddit/), [Hacker News](https://web.gitapp.cn/site/news-ycombinator/), [Lobste.rs](https://web.gitapp.cn/site/lobste/), [Dev.to](https://web.gitapp.cn/site/dev/), [Medium](https://web.gitapp.cn/site/medium/)
-- Everyday & Utilities: [Google](https://web.gitapp.cn/site/google/), [Bing](https://web.gitapp.cn/site/bing/), [DuckDuckGo](https://web.gitapp.cn/site/duckduckgo/), [Yahoo](https://web.gitapp.cn/site/yahoo/), [Gmail](https://web.gitapp.cn/site/mail-google/)
+- AI Tools: [ChatGPT](https://tool25.com/site/chat-openai/), [Claude](https://tool25.com/site/claude/), [Gemini](https://tool25.com/site/gemini-google/), [Perplexity](https://tool25.com/site/perplexity/), [Midjourney](https://tool25.com/site/midjourney/)
+- Developer Tools: [GitHub](https://tool25.com/site/github/), [MDN Web Docs](https://tool25.com/site/developer-mozilla/), [Stack Overflow](https://tool25.com/site/stackoverflow/), [Can I Use](https://tool25.com/site/caniuse/), [Regex101](https://tool25.com/site/regex101/)
+- Design & Creative: [Figma](https://tool25.com/site/figma/), [Sketch](https://tool25.com/site/sketch/), [Framer](https://tool25.com/site/framer/), [Blender](https://tool25.com/site/blender/), [Adobe Photoshop](https://tool25.com/site/photoshop/)
+- Assets & Inspiration: [Unsplash](https://tool25.com/site/unsplash/), [Pexels](https://tool25.com/site/pexels/), [Pixabay](https://tool25.com/site/pixabay/), [Freepik](https://tool25.com/site/freepik/), [Dribbble](https://tool25.com/site/dribbble/)
+- Productivity & Office: [Notion](https://tool25.com/site/notion/), [Grammarly](https://tool25.com/site/grammarly/), [Inoreader](https://tool25.com/site/inoreader/), [Youdao Dictionary](https://tool25.com/site/youdao/), [Youdao Translate](https://tool25.com/site/fanyi-youdao/)
+- Learning & Reference: [Wikipedia](https://tool25.com/site/wikipedia/), [Coursera](https://tool25.com/site/coursera/), [Duolingo](https://tool25.com/site/duolingo/), [Goodreads](https://tool25.com/site/goodreads/), [WeRead](https://tool25.com/site/weread-qq/)
+- Bioinformatics: [NCBI](https://tool25.com/site/ncbi-nlm-nih/), [Bioconda](https://tool25.com/site/anaconda/), [R Project](https://tool25.com/site/r-project/), [Bioconductor](https://tool25.com/site/bioconductor/), [Galaxy Project](https://tool25.com/site/galaxy-project/)
+- Media & Entertainment: [YouTube](https://tool25.com/site/youtube/), [Netflix](https://tool25.com/site/netflix/), [Spotify](https://tool25.com/site/spotify/), [Twitch](https://tool25.com/site/twitch/), [Vimeo](https://tool25.com/site/vimeo/)
+- Communities & News: [Reddit](https://tool25.com/site/reddit/), [Hacker News](https://tool25.com/site/news-ycombinator/), [Lobste.rs](https://tool25.com/site/lobste/), [Dev.to](https://tool25.com/site/dev/), [Medium](https://tool25.com/site/medium/)
+- Everyday & Utilities: [Google](https://tool25.com/site/google/), [Bing](https://tool25.com/site/bing/), [DuckDuckGo](https://tool25.com/site/duckduckgo/), [Yahoo](https://tool25.com/site/yahoo/), [Gmail](https://tool25.com/site/mail-google/)
 
 ## Key pages
 
-- [Online tools collection](https://web.gitapp.cn/html-tools/): 1,000+ browser-side utilities (encoders, converters, calculators, developer helpers) that work offline.
+- [Online tools collection](https://tool25.com/html-tools/): 1,000+ browser-side utilities (encoders, converters, calculators, developer helpers) that work offline.
 - [Submit a site](https://github.com/geeeeeeeek/web_tool/issues/new): public GitHub issue form.
-- [Sitemap](https://web.gitapp.cn/sitemap.xml)
+- [Sitemap](https://tool25.com/sitemap.xml)

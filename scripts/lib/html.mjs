@@ -1,5 +1,5 @@
 // Shared HTML partials for scripts/build.mjs
-export const ORIGIN = 'https://web.gitapp.cn';
+export const ORIGIN = 'https://tool25.com';
 export const REPO = 'https://github.com/geeeeeeeek/web_tool';
 
 export function esc(s) {
@@ -72,34 +72,67 @@ export const ENGINES = {
 // Inline theme bootstrap (runs before CSS paint); identical on every page.
 export const THEME_BOOT = `(function(){try{var t=localStorage.getItem('wn_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
+// "YYYY-MM" -> "YYYY-MM-01"; used for sitemap lastmod / schema dateModified
+export function monthToDate(ym, fallback = '') {
+  return /^\d{4}-\d{2}$/.test(ym || '') ? `${ym}-01` : fallback;
+}
+
+// Truncate to a max length at a word boundary where possible (CJK has no spaces)
+export function truncate(text, max = 158) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const at = cut.lastIndexOf(' ');
+  return (at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,.;:，。；：、-]+$/, '') + '…';
+}
+
 export function head(opts) {
   const {
     lang, title, desc, canonical, altEn, altZh, prefix,
-    jsonLd = null, headScript = '', pagesCss = false, noindex = false
+    jsonLd = null, headScript = '', pagesCss = false, noindex = false, ogImage = null
   } = opts;
+  const zh = lang === 'zh';
   const enUrl = ORIGIN + (altEn || '/');
   const zhUrl = ORIGIN + (altZh || '/zh/');
   const css = `${prefix}assets/css/app.css`;
   const pages = `${prefix}assets/css/pages.css`;
+  const ogImg = ogImage || `${ORIGIN}/assets/images/og-cover-${zh ? 'zh' : 'en'}.png`;
+  const ogImgAlt = zh
+    ? 'Web Navigator — 精选全球好站与在线工具导航'
+    : 'Web Navigator — curated websites and online tools';
   const parts = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
-    noindex ? '<meta name="robots" content="noindex, nofollow">' : '',
+    noindex
+      ? '<meta name="robots" content="noindex, nofollow">'
+      : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     `<link rel="canonical" href="${esc(canonical)}">`,
     `<link rel="alternate" hreflang="en" href="${esc(enUrl)}">`,
     `<link rel="alternate" hreflang="zh-CN" href="${esc(zhUrl)}">`,
     `<link rel="alternate" hreflang="x-default" href="${esc(enUrl)}">`,
     `<link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg">`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/apple-touch-icon.png">`,
+    `<link rel="manifest" href="${prefix}manifest.webmanifest">`,
     '<meta name="theme-color" content="#3B6CF6">',
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="Web Navigator">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${esc(canonical)}">`,
-    `<meta property="og:locale" content="${lang === 'zh' ? 'zh_CN' : 'en_US'}">`,
-    `<meta name="twitter:card" content="summary">`,
+    `<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}">`,
+    `<meta property="og:locale:alternate" content="${zh ? 'en_US' : 'zh_CN'}">`,
+    `<meta property="og:image" content="${esc(ogImg)}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${esc(ogImgAlt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta name="twitter:image" content="${esc(ogImg)}">`,
+    `<meta name="twitter:image:alt" content="${esc(ogImgAlt)}">`,
     `<link rel="stylesheet" href="${css}">`,
     pagesCss ? `<link rel="stylesheet" href="${pages}">` : '',
     `<script>${THEME_BOOT}</script>`,

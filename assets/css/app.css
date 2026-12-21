@@ -374,7 +374,7 @@ html[data-theme="dark"] .hero::before { background-image: radial-gradient(rgba(2
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .site-card:hover { transform: translateY(-3px); border-color: var(--brand-200); box-shadow: var(--shadow-md); }
-.site-main { display: flex; align-items: flex-start; gap: 12px; padding: 14px 38px 14px 14px; }
+.site-main { display: flex; align-items: flex-start; gap: 12px; padding: 14px 38px 8px 14px; }
 .site-logo {
   flex: 0 0 auto; width: 42px; height: 42px; border-radius: 11px; padding: 6px;
   background: var(--surface-2); border: 1px solid var(--line);
@@ -384,13 +384,22 @@ html[data-theme="dark"] .hero::before { background-image: radial-gradient(rgba(2
 html[data-theme="dark"] .site-logo img { background: rgba(255, 255, 255, .92); border-radius: 6px; padding: 2px; }
 .site-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .site-name {
+  margin: 0;
   font-size: 14px; font-weight: 600; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .site-desc {
   font-size: 12.5px; color: var(--ink-500); line-height: 1.45;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.site-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.site-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.site-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 0 14px 12px 68px; }
+.site-details {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 2px;
+  font-size: 11.5px; font-weight: 600; color: var(--ink-500);
+  padding: 2px 6px; border-radius: 6px;
+}
+.site-details:hover { color: var(--brand-600); background: var(--brand-50); }
+.site-details::after { content: '›'; font-size: 13px; line-height: 1; }
 .badge {
   font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; letter-spacing: .01em;
   background: var(--surface-2); color: var(--ink-500); border: 1px solid var(--line);
@@ -569,7 +578,8 @@ html[data-theme="dark"] .toast { background: #E9EEF7; color: #0F1B33; }
   .search-engines::-webkit-scrollbar { display: none; }
   .search-submit { padding: 0 16px; }
   .site-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-  .site-main { padding: 12px 34px 12px 12px; gap: 10px; flex-direction: column; }
+  .site-main { padding: 12px 34px 6px 12px; gap: 10px; flex-direction: column; }
+  .site-foot { padding: 0 12px 10px; }
   .site-logo { width: 38px; height: 38px; }
   .site-desc { -webkit-line-clamp: 2; }
   .toolbar { gap: 8px; }

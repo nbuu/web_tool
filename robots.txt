@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://web.gitapp.cn/sitemap.xml
+Sitemap: https://tool25.com/sitemap.xml
+Sitemap: https://tool25.com/html-tools/sitemap.xml
