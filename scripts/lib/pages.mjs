@@ -1,5 +1,5 @@
 // Category & site detail page builders
-import { head, header, footer, icon, esc, ORIGIN } from './html.mjs';
+import { head, header, footer, icon, esc, ORIGIN, leaderboardAd, rectAd, nativeAd } from './html.mjs';
 
 function logoSrc(prefix, site) {
   return prefix + site.icon;
@@ -133,11 +133,15 @@ export function categoryPage(cat, ec) {
     </div>
   </div>
 
+  ${leaderboardAd()}
+
   <section class="page-section" aria-label="${esc(catName)}">
     <div class="site-grid">
 ${cards}
     </div>
   </section>
+
+  ${nativeAd()}
 
   <section class="page-section">
     <div class="page-section-head">
@@ -240,6 +244,7 @@ export function sitePage(site, cat, ec, related, alternatives) {
         <dt>${lang === 'zh' ? '网址' : 'Website'}</dt><dd><a href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd>
         <dt>${esc(T.lang_switch === 'English' ? 'English' : '中文')}</dt><dd><a href="${ec.altSiteHref(site.slug)}" hreflang="${lang === 'zh' ? 'en' : 'zh-CN'}">${esc(T.page_lang_note)}</a></dd>
       </dl>
+      ${rectAd()}
     </aside>
   </div>
 
@@ -263,7 +268,9 @@ ${related.length ? `
     <div class="alt-grid">
 ${relCards}
     </div>
-  </section>` : ''}`;
+  </section>` : ''}
+
+  ${nativeAd()}`;
 
   return shell({
     headOpts: {

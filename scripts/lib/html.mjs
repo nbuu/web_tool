@@ -139,6 +139,57 @@ export function header({ lang, prefix, home, altHref, altLang, T, active = '' })
 </header>`;
 }
 
+/* ---------------- Ads ---------------- */
+const AD_NET = 'https://bauval.org/22/';
+const AD_KEYS = {
+  leaderboard: { key: '07f9e307e2dc42533d99aff6b426da58', w: 728, h: 90 },
+  mobileBanner: { key: 'f1e75704252527905313483d939a544b', w: 320, h: 50 },
+  rect: { key: '4bd13ce7b46ca2d03fd065b60f3cb1f4', w: 300, h: 250 },
+  sidebar: { key: '70553100254b1992c8923f08918c02c0', w: 160, h: 300 }
+};
+const atTag = (key, w, h) => `atOptions = {"key":"${key}","format":"iframe","height":${h},"width":${w},"params":{}};`;
+
+// 728x90 on desktop, 320x50 on mobile; only the matching size is injected.
+export function leaderboardAd() {
+  const d = AD_KEYS.leaderboard, m = AD_KEYS.mobileBanner;
+  return `<div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+<script>
+(function(){
+  var isMobile = window.matchMedia('(max-width: 720px)').matches;
+  var k = isMobile ? '${m.key}' : '${d.key}', w = isMobile ? ${m.w} : ${d.w}, h = isMobile ? ${m.h} : ${d.h};
+  document.write('<scr'+'ipt>atOptions = {"key":"' + k + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};<\\/scr'+'ipt><scr'+'ipt data-cfasync="false" src="${AD_NET}' + k + '"><\\/scr'+'ipt>');
+})();
+</script>
+</div>`;
+}
+
+export function rectAd() {
+  const a = AD_KEYS.rect;
+  return `<div class="ad-slot ad-slot--rect" aria-label="Advertisement">
+<script>${atTag(a.key, a.w, a.h)}</script>
+<script data-cfasync="false" src="${AD_NET}${a.key}"></script>
+</div>`;
+}
+
+export function sidebarAd() {
+  const a = AD_KEYS.sidebar;
+  return `<div class="ad-slot ad-slot--sidebar" aria-label="Advertisement">
+<script>
+(function(){
+  if (!window.matchMedia('(min-width: 1025px) and (min-height: 920px)').matches) return;
+  document.write('<scr'+'ipt>${atTag(a.key, a.w, a.h)}<\\/scr'+'ipt><scr'+'ipt data-cfasync="false" src="${AD_NET}${a.key}"><\\/scr'+'ipt>');
+})();
+</script>
+</div>`;
+}
+
+export function nativeAd() {
+  return `<div class="ad-slot ad-slot--native" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d6e430823544b963be3c73ffd5fb6cbd"></script>
+<div id="container-d6e430823544b963be3c73ffd5fb6cbd"></div>
+</div>`;
+}
+
 export function footer({ lang, prefix, altHref, altLang, T, updated }) {
   const submitUrl = `${REPO}/issues/new?template=site-submission.yml&title=${encodeURIComponent('Site submission: ')}`;
   const reportUrl = `${REPO}/issues/new?title=${encodeURIComponent('Broken link report: ')}`;
@@ -155,6 +206,7 @@ export function footer({ lang, prefix, altHref, altLang, T, updated }) {
       <a href="${reportUrl}" target="_blank" rel="noopener noreferrer">${esc(T.footer_report)}</a>
       <a href="${REPO}" target="_blank" rel="noopener noreferrer">${esc(T.footer_github)}</a>
       <a href="${altHref}" data-set-lang="${altLang}" hreflang="${altLang === 'zh' ? 'zh-CN' : 'en'}">${esc(T.lang_switch)}</a>
+      <a class="footer-sponsored" href="https://araplhn.org/4/76d8cfe55e9fd394c2a3293c6d5eb4dc" target="_blank" rel="sponsored nofollow noopener noreferrer">${lang === 'zh' ? '赞助链接' : 'Sponsored'}</a>
     </nav>
   </div>
 </footer>`;

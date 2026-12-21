@@ -1,5 +1,5 @@
 /* Web Navigator service worker — app shell + runtime cache */
-const VERSION = 'wn-v3';
+const VERSION = 'wn-v4';
 const SHELL = [
   './',
   './zh/',

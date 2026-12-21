@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { ORIGIN, REPO, esc, icon, ENGINES, head, header, footer } from './lib/html.mjs';
+import { ORIGIN, REPO, esc, icon, ENGINES, head, header, footer, leaderboardAd, sidebarAd, nativeAd } from './lib/html.mjs';
 import { categoryPage, sitePage } from './lib/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,8 +158,8 @@ ${c.sites.map(s => homeCard(s, c, lang, prefix)).join('\n')}
     ? `Web Navigator - 精选全球好站与在线工具导航`
     : `Web Navigator — Curated websites & online tools for the world`;
   const description = zh
-    ? 'Web Navigator 人工精选 259 个全球优质网站与 1000+ 本地运行的在线工具：AI、开发、设计、生物信息、学习、影音与生活常用，无广告、无追踪、无需登录。'
-    : 'Web Navigator is a hand-picked directory of 259 quality websites and 1,000+ local-first online tools — AI, developer, design, bioinformatics, learning, media and everyday essentials. No ads, no tracking, no login.';
+    ? 'Web Navigator 人工精选 259 个全球优质网站与 1000+ 本地运行的在线工具：AI、开发、设计、生物信息、学习、影音与生活常用，无需登录，赞助广告位清晰标注。'
+    : 'Web Navigator is a hand-picked directory of 259 quality websites and 1,000+ local-first online tools — AI, developer, design, bioinformatics, learning, media and everyday essentials. No login required; sponsored slots are clearly labeled.';
 
   let redirectScript = '';
   if (!zh) {
@@ -253,6 +253,7 @@ ${navLinks}
         <button type="button" class="customize-open">${icon('sliders')}${esc(T.customize)}</button>
       </div>
     </div>
+    ${sidebarAd()}
   </aside>
 
   <main class="content-main" id="directory">
@@ -266,6 +267,8 @@ ${navLinks}
       <span class="filter-count" id="filterCount" aria-live="polite">${esc(T.filter_count.replace('{n}', String(TOTAL)))}</span>
       <button type="button" class="ghost-btn" id="copyLinkBtn">${icon('copy')}<span class="copy-label">${esc(T.copy_link)}</span></button>
     </div>
+
+    ${leaderboardAd()}
 
     <section class="quick" id="quickAccess" hidden aria-label="${esc(T.quick_access)}">
       <div class="quick-row" id="quickPinsRow" hidden>
@@ -296,6 +299,7 @@ ${navLinks}
     </div>
 
 ${sections}
+    ${nativeAd()}
   </main>
 </div>
 
@@ -402,7 +406,7 @@ ${u.hreflang.map(([h, href]) => `    <xhtml:link rel="alternate" hreflang="${h}"
   const lines = [];
   lines.push('# Web Navigator');
   lines.push('');
-  lines.push('> Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no ads, no tracking, no login. Curated by a bioinformatics researcher.');
+  lines.push('> Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no login. Sponsored slots are clearly labeled. Curated by a bioinformatics researcher.');
   lines.push('');
   lines.push(`Canonical: ${ORIGIN}/`);
   lines.push(`Chinese: ${ORIGIN}/zh/`);
@@ -438,7 +442,7 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n
 write('manifest.webmanifest', JSON.stringify({
   name: 'Web Navigator',
   short_name: 'Web Navigator',
-  description: 'Curated websites and 1,000+ local-first online tools. No ads, no tracking.',
+  description: 'Curated websites and 1,000+ local-first online tools. No login required.',
   start_url: './',
   scope: './',
   display: 'standalone',
@@ -452,7 +456,7 @@ write('manifest.webmanifest', JSON.stringify({
 
 /* ======================= sw.js ======================= */
 write('sw.js', `/* Web Navigator service worker — app shell + runtime cache */
-const VERSION = 'wn-v3';
+const VERSION = 'wn-v4';
 const SHELL = [
   './',
   './zh/',

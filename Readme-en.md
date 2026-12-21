@@ -2,7 +2,7 @@
 
 [中文文档](./README.md)
 
-A static, bilingual web directory: 10 curated categories, 259 hand-picked sites and 1,000+ local-first online tools (`html-tools/`). No framework, no ads, no tracking, no login.
+A static, bilingual web directory: 10 curated categories, 259 hand-picked sites and 1,000+ local-first online tools (`html-tools/`). No framework, no login required; sponsored slots are clearly labeled.
 
 Live: https://web.gitapp.cn/ (Chinese: https://web.gitapp.cn/zh/)
 

@@ -1,7 +1,7 @@
 {
   "name": "Web Navigator",
   "short_name": "Web Navigator",
-  "description": "Curated websites and 1,000+ local-first online tools. No ads, no tracking.",
+  "description": "Curated websites and 1,000+ local-first online tools. No login required.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

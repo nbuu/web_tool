@@ -1,6 +1,6 @@
 # Web Navigator
 
-> Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no ads, no tracking, no login. Curated by a bioinformatics researcher.
+> Hand-picked directory of quality websites plus 1,000+ local-first online tools. Bilingual (English / 简体中文), static, no login. Sponsored slots are clearly labeled. Curated by a bioinformatics researcher.
 
 Canonical: https://web.gitapp.cn/
 Chinese: https://web.gitapp.cn/zh/
